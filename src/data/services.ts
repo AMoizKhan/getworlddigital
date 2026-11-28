@@ -28,7 +28,7 @@ export const services: Service[] = [
     slug: "ai-chatbot",
     title: "AI Chatbot",
     tagline: "24/7 intelligent website & app chat trained on your business",
-    image: "/services/ai-chatbot.svg",
+    image: "/services/ui-ai-chatbot.png",
     portfolioPath: "/public/portfolio/ai-chatbot.webp",
     shortDescription:
       "Deploy smart, brand-trained AI chatbots that answer questions, qualify visitors, and capture leads around the clock.",
@@ -138,7 +138,7 @@ export const services: Service[] = [
     slug: "ai-voice-receptionist",
     title: "AI Voice Receptionist",
     tagline: "Human-sounding AI phone agents that never miss a call",
-    image: "/services/ai-voice-receptionist.svg",
+    image: "/services/ui-ai-voice-receptionist.png",
     portfolioPath: "/public/portfolio/ai-voice-receptionist.webp",
     shortDescription:
       "Answer every inbound phone call instantly with natural-sounding AI voice agents that book appointments and route callers.",
@@ -248,7 +248,7 @@ export const services: Service[] = [
     slug: "lead-generation-follow-up",
     title: "Lead Generation & Follow-up",
     tagline: "Automated lead capture, instant speed-to-lead & smart nurturing",
-    image: "/services/lead-generation.svg",
+    image: "/services/ui-lead-generation.png",
     portfolioPath: "/public/portfolio/lead-generation-follow-up.webp",
     shortDescription:
       "Capture high-intent leads, respond in under 60 seconds, and nurture every prospect automatically until they book.",
@@ -358,7 +358,7 @@ export const services: Service[] = [
     slug: "appointment-booking-automation",
     title: "Appointment Booking Automation",
     tagline: "Frictionless self-serve scheduling with automated reminders",
-    image: "/services/appointment-booking.svg",
+    image: "/services/ui-appointment-booking.png",
     portfolioPath: "/public/portfolio/appointment-booking-automation.webp",
     shortDescription:
       "Eliminate back-and-forth scheduling with automated booking flows, calendar sync, and no-show prevention reminders.",
@@ -468,7 +468,7 @@ export const services: Service[] = [
     slug: "customer-support-automation",
     title: "Customer Support Automation",
     tagline: "Fast, accurate AI ticket triage & 24/7 self-service resolution",
-    image: "/services/customer-support.svg",
+    image: "/services/ui-customer-support.png",
     portfolioPath: "/public/portfolio/customer-support-automation.webp",
     shortDescription:
       "Resolve routine support tickets automatically, prioritize urgent issues, and elevate customer satisfaction effortlessly.",
@@ -578,7 +578,7 @@ export const services: Service[] = [
     slug: "email-whatsapp-automation",
     title: "Email & WhatsApp Automation",
     tagline: "Automated multi-channel campaigns, alerts & two-way conversations",
-    image: "/services/email-whatsapp.svg",
+    image: "/services/ui-email-whatsapp.png",
     portfolioPath: "/public/portfolio/email-whatsapp-automation.webp",
     shortDescription:
       "Engage customers where they actually read and reply with automated Email and official WhatsApp Business workflows.",
@@ -688,7 +688,7 @@ export const services: Service[] = [
     slug: "crm-automation",
     title: "CRM Automation",
     tagline: "Zero-busywork pipelines, automated deal stages & live dashboards",
-    image: "/services/crm-dashboard.webp",
+    image: "/services/ui-crm-automation.png",
     portfolioPath: "/public/portfolio/crm-automation.webp",
     shortDescription:
       "Automate CRM data entry, deal progression, task assignments, invoicing, and real-time KPI reporting.",
@@ -798,7 +798,7 @@ export const services: Service[] = [
     slug: "custom-ai-automation",
     title: "Custom AI Automation",
     tagline: "Bespoke AI agents, document pipelines & internal workflow automation",
-    image: "/services/custom-ai.svg",
+    image: "/services/ui-custom-ai.png",
     portfolioPath: "/public/portfolio/custom-ai-automation.webp",
     shortDescription:
       "Design and engineer bespoke AI agents, document extraction pipelines, and custom API automations tailored to your operations.",
@@ -908,7 +908,7 @@ export const services: Service[] = [
     slug: "mobile-application",
     title: "Mobile Application",
     tagline: "High-performance iOS & Android apps engineered for daily engagement",
-    image: "/services/mobile-development.webp",
+    image: "/services/ui-mobile-app.png",
     portfolioPath: "/public/portfolio/mobile-application.webp",
     shortDescription:
       "Design, build, and launch sleek native-feel iOS and Android mobile applications powered by modern cloud backends.",

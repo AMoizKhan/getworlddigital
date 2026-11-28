@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import { ToastProvider } from "@/components/ui";
 import "./globals.css";
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <main className="relative z-0 flex-1 pt-[76px]">{children}</main>
           <Footer />
+          <ChatWidget />
         </ToastProvider>
       </body>
     </html>

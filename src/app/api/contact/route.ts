@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { services } from "@/data/services";
+import { saveLead } from "@/lib/leads/saveLead";
 
 type ContactPayload = {
   name?: string;
@@ -19,6 +21,7 @@ export async function POST(request: Request) {
     const name = body.name?.trim() ?? "";
     const email = body.email?.trim() ?? "";
     const phone = body.phone?.trim() ?? "";
+    const company = body.company?.trim() ?? "";
     const service = body.service?.trim() ?? "";
     const message = body.message?.trim() ?? "";
     const isQuickBanner = body.source === "home-banner";
@@ -53,11 +56,29 @@ export async function POST(request: Request) {
       );
     }
 
+    const serviceLabel =
+      services.find((item) => item.slug === service)?.title ??
+      (service === "other" ? "Other / Custom Solution" : service);
+
+    const saved = await saveLead({
+      name,
+      email,
+      phone,
+      company,
+      service: serviceLabel,
+      problemSummary:
+        message || "Quick consultation request submitted from the home banner.",
+      source: isQuickBanner ? "home-banner" : "contact-page",
+    });
+
     return NextResponse.json(
       {
         ok: true,
+        leadId: saved.leadId,
+        savedToExcel: saved.savedToExcel,
+        savedToGoogleSheets: saved.savedToGoogleSheets,
         message:
-          "Your inquiry has been received. Our team will respond within one business day.",
+          "Your inquiry has been received and saved. Our team will respond within one business day.",
       },
       { status: 200 }
     );
