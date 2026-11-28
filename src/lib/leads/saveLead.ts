@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import ExcelJS from "exceljs";
 import { JWT } from "google-auth-library";
+import { resolveWritableLeadsDir } from "./chatbotLeadsTxt";
 
 export type LeadRecordInput = {
   name: string;
@@ -24,7 +25,13 @@ export type SavedLeadResult = {
 
 const EXCEL_DIR = path.join(process.cwd(), "data");
 export const EXCEL_FILE_PATH = path.join(EXCEL_DIR, "customer-leads.xlsx");
+const EXCEL_FILE_NAME = "customer-leads.xlsx";
 const SHEET_NAME = "Leads";
+
+export async function getActiveExcelFilePath(): Promise<string> {
+  const target = await resolveWritableLeadsDir();
+  return target ? path.join(target.dir, EXCEL_FILE_NAME) : EXCEL_FILE_PATH;
+}
 
 const HEADERS = [
   "Lead ID",
@@ -47,8 +54,12 @@ function generateLeadId(): string {
   return `GWD-${stamp}-${rand}`;
 }
 
-async function appendToLocalExcel(rowValues: string[]): Promise<void> {
-  await fs.mkdir(EXCEL_DIR, { recursive: true });
+async function appendToLocalExcel(rowValues: string[]): Promise<string> {
+  const target = await resolveWritableLeadsDir();
+  if (!target) {
+    throw new Error("No writable directory available for Excel file.");
+  }
+  const filePath = path.join(target.dir, EXCEL_FILE_NAME);
 
   const workbook = new ExcelJS.Workbook();
   workbook.creator = "Get World Digital AI Assistant";
@@ -56,7 +67,7 @@ async function appendToLocalExcel(rowValues: string[]): Promise<void> {
 
   let fileExists = false;
   try {
-    await fs.access(EXCEL_FILE_PATH);
+    await fs.access(filePath);
     fileExists = true;
   } catch {
     fileExists = false;
@@ -65,7 +76,7 @@ async function appendToLocalExcel(rowValues: string[]): Promise<void> {
   let sheet: ExcelJS.Worksheet;
 
   if (fileExists) {
-    await workbook.xlsx.readFile(EXCEL_FILE_PATH);
+    await workbook.xlsx.readFile(filePath);
     sheet =
       workbook.getWorksheet(SHEET_NAME) ??
       workbook.worksheets[0] ??
@@ -117,7 +128,8 @@ async function appendToLocalExcel(rowValues: string[]): Promise<void> {
     });
   }
 
-  await workbook.xlsx.writeFile(EXCEL_FILE_PATH);
+  await workbook.xlsx.writeFile(filePath);
+  return filePath;
 }
 
 async function appendToGoogleSheets(rowValues: string[]): Promise<boolean> {
@@ -210,11 +222,14 @@ export async function saveLead(input: LeadRecordInput): Promise<SavedLeadResult>
     );
   }
 
-  // 2. Write to local Excel workbook (data/customer-leads.xlsx) — queued safely
+  // 2. Write to local/tmp Excel workbook — queued safely
+  let excelPath: string | undefined;
   try {
     await (excelWriteQueue = excelWriteQueue
       .catch(() => undefined)
-      .then(() => appendToLocalExcel(rowValues)));
+      .then(async () => {
+        excelPath = await appendToLocalExcel(rowValues);
+      }));
     savedToExcel = true;
   } catch (err) {
     // On read-only serverless filesystems (e.g., Vercel), local disk write may fail gracefully if Google Sheets succeeded
@@ -228,7 +243,7 @@ export async function saveLead(input: LeadRecordInput): Promise<SavedLeadResult>
     timestamp,
     savedToExcel,
     savedToGoogleSheets,
-    excelPath: savedToExcel ? "data/customer-leads.xlsx" : undefined,
+    excelPath: savedToExcel ? excelPath : undefined,
     warnings,
   };
 }

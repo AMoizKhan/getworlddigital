@@ -12,8 +12,35 @@ import {
   appendConversationTurnToLead,
   createChatbotLeadRecord,
   findRecentDuplicateLeadId,
+  resolveWritableLeadsDir,
 } from "@/lib/leads/chatbotLeadsTxt";
 import { saveLead } from "@/lib/leads/saveLead";
+
+function getGeminiApiKey(): string | undefined {
+  return (
+    process.env.GEMINI_API_KEY?.trim() ||
+    process.env.GOOGLE_API_KEY?.trim() ||
+    undefined
+  );
+}
+
+/**
+ * Safe non-secret health check endpoint so deployed environments can verify
+ * GEMINI_API_KEY, Google Sheets config, and storage mode at GET /api/chat.
+ */
+export async function GET() {
+  const storage = await resolveWritableLeadsDir();
+  return NextResponse.json({
+    ok: true,
+    geminiConfigured: Boolean(getGeminiApiKey()),
+    googleSheetsConfigured: Boolean(
+      process.env.GOOGLE_SHEET_ID?.trim() &&
+        process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim() &&
+        process.env.GOOGLE_PRIVATE_KEY?.trim()
+    ),
+    storageMode: storage?.mode ?? "log-only",
+  });
+}
 
 type HistoryMessage = {
   role: "user" | "assistant";
@@ -202,7 +229,7 @@ export async function POST(request: Request) {
         source: "ai-chatbot",
       });
 
-      await createChatbotLeadRecord({
+      const txtResult = await createChatbotLeadRecord({
         leadId: saved.leadId,
         name,
         email,
@@ -216,8 +243,10 @@ export async function POST(request: Request) {
         mode: "register",
         leadId: saved.leadId,
         duplicatePrevented: false,
-        savedToTxt: true,
+        savedToTxt: txtResult.saved,
+        storageMode: txtResult.storageMode,
         savedToExcel: saved.savedToExcel,
+        savedToGoogleSheets: saved.savedToGoogleSheets,
         visitor: {
           name,
           email,
@@ -265,7 +294,7 @@ export async function POST(request: Request) {
         }
       : undefined;
 
-    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    const apiKey = getGeminiApiKey();
     let replyText: string | null = null;
     let mode: "gemini" | "fallback" = "fallback";
 
@@ -286,14 +315,18 @@ export async function POST(request: Request) {
       mode = "fallback";
     }
 
-    // Persist this conversation turn under the visitor's record in data/chatbot_leads.txt
+    // Persist this conversation turn under the visitor's record in chatbot_leads.txt
     let historySaved = false;
     if (body.leadId?.trim()) {
       try {
-        historySaved = await appendConversationTurnToLead(body.leadId, {
-          user: message,
-          bot: replyText,
-        });
+        historySaved = await appendConversationTurnToLead(
+          body.leadId,
+          {
+            user: message,
+            bot: replyText,
+          },
+          visitorContext
+        );
       } catch (err) {
         console.error(
           "[api/chat] Failed to append conversation turn to chatbot_leads.txt:",

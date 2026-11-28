@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import { NextResponse } from "next/server";
-import { EXCEL_FILE_PATH } from "@/lib/leads/saveLead";
+import { getActiveExcelFilePath } from "@/lib/leads/saveLead";
 
 export async function GET(request: Request) {
   const configuredSecret = process.env.LEADS_EXPORT_SECRET?.trim();
@@ -32,7 +32,8 @@ export async function GET(request: Request) {
   }
 
   try {
-    const fileBuffer = await fs.readFile(EXCEL_FILE_PATH);
+    const filePath = await getActiveExcelFilePath();
+    const fileBuffer = await fs.readFile(filePath);
     return new NextResponse(fileBuffer, {
       status: 200,
       headers: {
