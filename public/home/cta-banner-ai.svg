@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <linearGradient id="cta-bg" x1="0" y1="0" x2="1280" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#006466" />
+      <stop offset="28%" stop-color="#144552" />
+      <stop offset="56%" stop-color="#212f45" />
+      <stop offset="80%" stop-color="#312244" />
+      <stop offset="100%" stop-color="#4d194d" />
+    </linearGradient>
+    <radialGradient id="cta-orb-1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#006466" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cta-orb-2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#4d194d" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="cta-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1280" height="520" fill="url(#cta-bg)" />
+  <rect width="1280" height="520" fill="url(#cta-grid)" />
+  <circle cx="180" cy="110" r="290" fill="url(#cta-orb-1)" />
+  <circle cx="1100" cy="410" r="320" fill="url(#cta-orb-2)" />
+  <path d="M0 430 C280 350, 580 480, 920 390 C1080 348, 1200 330, 1280 340 L1280 520 L0 520 Z" fill="#1b3a4b" fill-opacity="0.35" />
+</svg>

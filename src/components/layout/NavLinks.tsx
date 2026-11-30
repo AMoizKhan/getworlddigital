@@ -30,7 +30,10 @@ export function NavLinks({ items }: { items: NavItem[] }) {
 
   const closeMenu = () => {
     setOpenMenu(null);
-    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+    if (
+      typeof document !== "undefined" &&
+      document.activeElement instanceof HTMLElement
+    ) {
       document.activeElement.blur();
     }
   };
@@ -42,11 +45,11 @@ export function NavLinks({ items }: { items: NavItem[] }) {
         const isOpen = openMenu === item.label;
         const linkClasses = `relative flex h-full items-center gap-1 text-sm font-medium transition-colors ${
           active || isOpen
-            ? "text-[#0d57b8]"
-            : "text-[#071a38] hover:text-[#0d57b8]"
+            ? "text-[#5eead4]"
+            : "text-slate-100/90 hover:text-[#5eead4]"
         }`;
         const underline = active ? (
-          <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#0d57b8]" />
+          <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-gradient-to-r from-[#006466] via-[#2dd4bf] to-[#4d194d]" />
         ) : null;
 
         if (!item.children) {
@@ -96,7 +99,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
                   : "pointer-events-none invisible translate-y-1.5 opacity-0"
               }`}
             >
-              <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-2xl shadow-blue-900/12">
+              <div className="overflow-hidden rounded-2xl border border-[#144552] bg-[#1c273b]/98 p-2.5 shadow-2xl shadow-black/50 backdrop-blur-xl">
                 <ul
                   className={
                     isWide ? "grid grid-cols-2 gap-1" : "space-y-0.5"
@@ -111,15 +114,15 @@ export function NavLinks({ items }: { items: NavItem[] }) {
                           onClick={closeMenu}
                           className={`group/item flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors duration-200 ${
                             childActive
-                              ? "bg-[#eef3ff] text-[#0d57b8]"
-                              : "hover:bg-[#f5f8ff]"
+                              ? "bg-[#006466]/30 text-[#5eead4]"
+                              : "hover:bg-[#272640]/90"
                           }`}
                         >
                           <span
                             className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors duration-200 ${
                               childActive
-                                ? "border-[#0d57b8] bg-[#0d57b8] text-white"
-                                : "border-[#dbe6ff] bg-white text-[#0d57b8] group-hover/item:border-[#0d57b8] group-hover/item:bg-[#0d57b8] group-hover/item:text-white"
+                                ? "border-[#006466] bg-[#006466] text-white"
+                                : "border-[#144552] bg-[#212f45] text-[#5eead4] group-hover/item:border-[#006466] group-hover/item:bg-[#006466] group-hover/item:text-white"
                             }`}
                           >
                             {child.kind === "service" ? (
@@ -129,10 +132,10 @@ export function NavLinks({ items }: { items: NavItem[] }) {
                             )}
                           </span>
                           <span className="min-w-0">
-                            <span className="block text-sm font-semibold leading-snug text-[#071a38] transition-colors group-hover/item:text-[#0d57b8]">
+                            <span className="block text-sm font-semibold leading-snug text-white transition-colors group-hover/item:text-[#5eead4]">
                               {child.label}
                             </span>
-                            <span className="mt-0.5 block truncate text-xs text-slate-500">
+                            <span className="mt-0.5 block truncate text-xs text-slate-400">
                               {child.description}
                             </span>
                           </span>
@@ -143,11 +146,11 @@ export function NavLinks({ items }: { items: NavItem[] }) {
                 </ul>
 
                 {item.footerLabel ? (
-                  <div className="mt-2 border-t border-slate-100 pt-2">
+                  <div className="mt-2 border-t border-[#144552]/70 pt-2">
                     <Link
                       href={item.href}
                       onClick={closeMenu}
-                      className="group/all flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#0d57b8] transition-colors hover:bg-[#eef3ff]"
+                      className="group/all flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#5eead4] transition-colors hover:bg-[#006466]/25"
                     >
                       <span>{item.footerLabel}</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/all:translate-x-0.5" />

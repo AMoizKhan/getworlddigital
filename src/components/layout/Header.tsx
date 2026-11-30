@@ -52,7 +52,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="group hidden items-center gap-2 rounded-full bg-[#0d57b8] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:bg-[#09438f] sm:inline-flex"
+            className="group hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#006466] via-[#0b525b] to-[#4d194d] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#006466]/35 ring-1 ring-white/15 transition hover:from-[#065a60] hover:to-[#3e1f47] sm:inline-flex"
           >
             Book a Consultation
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

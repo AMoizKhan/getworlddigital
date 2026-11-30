@@ -10,10 +10,26 @@ export const metadata: Metadata = {
 };
 
 const team = [
-  { name: "Alex Rivera", role: "Founder & Strategy", initials: "AR" },
-  { name: "Morgan Lee", role: "Head of Design", initials: "ML" },
-  { name: "Jordan Blake", role: "Engineering Lead", initials: "JB" },
-  { name: "Casey Nguyen", role: "Growth Marketing", initials: "CN" },
+  {
+    name: "Alex Rivera",
+    role: "Founder & Strategy",
+    avatar: "/testimonials/client-2.webp",
+  },
+  {
+    name: "Morgan Lee",
+    role: "Head of Design",
+    avatar: "/testimonials/client-1.webp",
+  },
+  {
+    name: "Jordan Blake",
+    role: "Engineering Lead",
+    avatar: "/testimonials/client-5.webp",
+  },
+  {
+    name: "Casey Nguyen",
+    role: "Growth Marketing",
+    avatar: "/testimonials/client-6.webp",
+  },
 ];
 
 export default function AboutPage() {
@@ -23,16 +39,18 @@ export default function AboutPage() {
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6eeff] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#0d57b8]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006466]/60 bg-[#006466]/20 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#5eead4] backdrop-blur-sm">
                 <Sparkles className="h-3.5 w-3.5" />
-                About Us
+                About Us · Innovate · Automate · Grow
               </span>
-              <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#071a38] sm:text-5xl">
-                Building digital experiences that move businesses{" "}
-                <span className="text-[#f57c00]">forward.</span>
+              <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+                Real people building AI systems that move businesses{" "}
+                <span className="bg-gradient-to-r from-[#5eead4] via-[#2dd4bf] to-[#d8b4fe] bg-clip-text text-transparent">
+                  forward.
+                </span>
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                We bring strategy, design, modern engineering, and growth
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                We bring strategy, AI automation, modern engineering, and growth
                 marketing together under one roof so ambitious teams can ship
                 faster and scale with confidence.
               </p>
@@ -41,22 +59,22 @@ export default function AboutPage() {
                   Work With Us
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Button>
-                <Button href="/services" variant="secondary">
+                <Button href="/services" variant="ghost">
                   Explore Services
                 </Button>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="group overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-3 shadow-lg shadow-blue-900/[0.05]">
-                <div className="overflow-hidden rounded-2xl bg-white">
+              <div className="group overflow-hidden rounded-3xl border border-[#144552]/80 bg-[#1a263b]/80 p-3 shadow-2xl shadow-black/40 backdrop-blur-md">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#131e30]">
                   <Image
-                    src="/home/about-agency.svg"
-                    alt="GetWorldDigital team workflow and growth overview"
-                    width={800}
-                    height={560}
+                    src="/home/about-team-people.jpg"
+                    alt="Get World Digital senior engineering and AI strategy team collaborating"
+                    fill
                     loading="eager"
-                    className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
               </div>
@@ -69,33 +87,33 @@ export default function AboutPage() {
         eyebrow="Purpose & Direction"
         title="Mission &"
         highlight="Vision."
-        subtitle="What guides every product we design, engineer, and grow for clients worldwide."
-        tone="white"
+        subtitle="What guides every AI workflow and digital product we engineer for clients worldwide."
+        tone="dark"
       >
         <div className="grid gap-6 lg:grid-cols-2">
           <Reveal>
-            <Card className="h-full p-7">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eef3ff] text-[#0d57b8] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0d57b8] group-hover:text-white">
+            <Card tone="dark" className="h-full p-7">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#006466]/55 bg-[#006466]/25 text-[#5eead4] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#006466] group-hover:text-white">
                 <Compass className="h-6 w-6" />
               </div>
-              <h3 className="text-xl font-bold text-[#071a38]">Our Mission</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Help organizations launch and scale digital products that create
-                measurable business impact through craft, clarity, and
-                collaboration.
+              <h3 className="text-xl font-bold text-white">Our Mission</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Help organizations launch and scale AI &amp; digital products
+                that create measurable business impact through craft, clarity,
+                and collaboration.
               </p>
             </Card>
           </Reveal>
 
           <Reveal delay={90}>
-            <Card className="h-full p-7">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eef3ff] text-[#0d57b8] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0d57b8] group-hover:text-white">
+            <Card tone="dark" className="h-full p-7">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#4d194d]/70 bg-[#4d194d]/35 text-[#e9d5ff] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#4d194d] group-hover:text-white">
                 <Eye className="h-6 w-6" />
               </div>
-              <h3 className="text-xl font-bold text-[#071a38]">Our Vision</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Become the trusted digital partner for ambitious brands that
-                want strategy, design, engineering, and growth in one
+              <h3 className="text-xl font-bold text-white">Our Vision</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Become the trusted AI &amp; digital partner for ambitious brands
+                that want strategy, design, engineering, and growth in one
                 accountable team.
               </p>
             </Card>
@@ -109,23 +127,27 @@ export default function AboutPage() {
         highlight="core team."
         subtitle="Senior strategists, designers, engineers, and marketers focused on your outcomes."
         align="center"
-        tone="tinted"
+        tone="dark"
       >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((member, idx) => (
             <Reveal key={member.name} delay={idx * 75}>
-              <Card className="h-full p-7 text-center">
-                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-[#1668d4] to-[#0d57b8] text-lg font-bold text-white shadow-md shadow-blue-600/20 transition-transform duration-300 group-hover:scale-105">
-                  {member.initials}
+              <Card tone="dark" className="h-full p-7 text-center">
+                <div className="relative mx-auto mb-5 h-24 w-24 overflow-hidden rounded-full shadow-lg shadow-black/40 ring-2 ring-[#2dd4bf]/50 transition-transform duration-300 group-hover:scale-105 group-hover:ring-[#2dd4bf]">
+                  <Image
+                    src={member.avatar}
+                    alt={member.name}
+                    fill
+                    sizes="96px"
+                    className="object-cover"
+                  />
                 </div>
-                <p className="text-base font-bold text-[#071a38]">
-                  {member.name}
-                </p>
-                <p className="mt-1 text-sm font-medium text-[#0d57b8]">
+                <p className="text-base font-bold text-white">{member.name}</p>
+                <p className="mt-1 text-sm font-medium text-[#5eead4]">
                   {member.role}
                 </p>
-                <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#eef3ff] px-3 py-1 text-xs font-medium text-slate-600">
-                  <Users className="h-3.5 w-3.5 text-[#0d57b8]" />
+                <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#144552] bg-[#1b3a4b]/70 px-3 py-1 text-xs font-medium text-slate-300">
+                  <Users className="h-3.5 w-3.5 text-[#5eead4]" />
                   Delivery Lead
                 </div>
               </Card>

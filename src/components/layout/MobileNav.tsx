@@ -23,13 +23,13 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Close menu" : "Open menu"}
-        className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white text-[#071a38] transition-colors hover:border-[#0d57b8] hover:text-[#0d57b8]"
+        className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#144552] bg-[#212f45]/85 text-white backdrop-blur-md transition-colors hover:border-[#006466] hover:text-[#5eead4]"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
       {open ? (
-        <div className="fixed inset-x-0 top-[76px] z-50 max-h-[calc(100vh-76px)] overflow-y-auto border-t border-slate-200/80 bg-white/98 px-4 pb-6 pt-4 shadow-2xl shadow-blue-900/10 backdrop-blur-lg sm:px-6">
+        <div className="fixed inset-x-0 top-[76px] z-50 max-h-[calc(100vh-76px)] overflow-y-auto border-t border-[#144552] bg-[#1a2436]/98 px-4 pb-6 pt-4 shadow-2xl shadow-black/50 backdrop-blur-xl sm:px-6">
           <nav aria-label="Mobile navigation" className="space-y-1.5">
             {items.map((item) => {
               const active =
@@ -45,8 +45,8 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                     onClick={() => setOpen(false)}
                     className={`block rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
                       active
-                        ? "bg-[#eef3ff] text-[#0d57b8]"
-                        : "text-[#071a38] hover:bg-slate-50"
+                        ? "bg-[#006466]/30 text-[#5eead4]"
+                        : "text-slate-100 hover:bg-[#272640]"
                     }`}
                   >
                     {item.label}
@@ -58,26 +58,26 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               return (
                 <div
                   key={item.label}
-                  className="overflow-hidden rounded-xl border border-slate-100 bg-white"
+                  className="overflow-hidden rounded-xl border border-[#144552]/70 bg-[#212f45]/70"
                 >
                   <button
                     type="button"
                     onClick={() => toggleGroup(item.label)}
                     aria-expanded={isExpanded}
                     className={`flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left text-sm font-semibold transition-colors ${
-                      active ? "text-[#0d57b8]" : "text-[#071a38]"
+                      active ? "text-[#5eead4]" : "text-white"
                     }`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
-                      className={`h-4 w-4 text-slate-500 transition-transform duration-200 ${
-                        isExpanded ? "rotate-180 text-[#0d57b8]" : ""
+                      className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
+                        isExpanded ? "rotate-180 text-[#5eead4]" : ""
                       }`}
                     />
                   </button>
 
                   {isExpanded ? (
-                    <div className="space-y-1 border-t border-slate-100 px-2 pb-2.5 pt-2">
+                    <div className="space-y-1 border-t border-[#144552]/60 px-2 pb-2.5 pt-2">
                       {item.children.map((child) => (
                         <Link
                           key={child.href}
@@ -85,11 +85,11 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                           onClick={() => setOpen(false)}
                           className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
                             pathname === child.href
-                              ? "bg-[#eef3ff] font-semibold text-[#0d57b8]"
-                              : "text-slate-700 hover:bg-[#f5f8ff]"
+                              ? "bg-[#006466]/30 font-semibold text-[#5eead4]"
+                              : "text-slate-200 hover:bg-[#272640]"
                           }`}
                         >
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#dbe6ff] bg-white text-[#0d57b8]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#144552] bg-[#1b3a4b] text-[#5eead4]">
                             {child.kind === "service" ? (
                               <ServiceIcon slug={child.slug} className="h-4 w-4" />
                             ) : (
@@ -97,10 +97,10 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                             )}
                           </span>
                           <span className="min-w-0">
-                            <span className="block font-semibold text-[#071a38]">
+                            <span className="block font-semibold text-white">
                               {child.label}
                             </span>
-                            <span className="block truncate text-xs text-slate-500">
+                            <span className="block truncate text-xs text-slate-400">
                               {child.description}
                             </span>
                           </span>
@@ -110,7 +110,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                         <Link
                           href={item.href}
                           onClick={() => setOpen(false)}
-                          className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#0d57b8] hover:bg-[#eef3ff]"
+                          className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#5eead4] hover:bg-[#006466]/25"
                         >
                           <span>{item.footerLabel}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -123,11 +123,11 @@ export function MobileNav({ items }: { items: NavItem[] }) {
             })}
           </nav>
 
-          <div className="mt-5 border-t border-slate-100 pt-4">
+          <div className="mt-5 border-t border-[#144552]/70 pt-4">
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0d57b8] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition hover:bg-[#09438f]"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#006466] via-[#0b525b] to-[#4d194d] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#006466]/30 transition hover:from-[#065a60] hover:to-[#3e1f47]"
             >
               Book a Consultation
               <ArrowRight className="h-4 w-4" />

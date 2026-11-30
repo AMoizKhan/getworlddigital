@@ -35,15 +35,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body
         suppressHydrationWarning
-        className="relative flex min-h-full flex-col bg-[#f5f8ff] text-[#071a38]"
+        className="relative flex min-h-full flex-col bg-[#162033] text-slate-100"
       >
-        {/* Unified fixed site-wide background across all pages */}
+        {/* Unified fixed dark AI automation background across all pages */}
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 -z-10 select-none overflow-hidden"
         >
           <Image
-            src="/brand/site-bg-theme.svg"
+            src="/brand/site-bg-ai-dark.svg"
             alt=""
             fill
             unoptimized

@@ -10,14 +10,14 @@ const steps = [
     icon: Search,
     title: "Discovery",
     description:
-      "Understand your business goals, audience, constraints, and key success metrics.",
+      "Understand your business goals, workflows, constraints, and key ROI metrics.",
   },
   {
     number: "02",
     icon: Compass,
     title: "Strategy",
     description:
-      "Define clear scope, system architecture, milestones, and a practical delivery plan.",
+      "Define clear scope, AI architecture, milestones, and a practical delivery plan.",
   },
   {
     number: "03",
@@ -31,7 +31,7 @@ const steps = [
     icon: Code2,
     title: "Development",
     description:
-      "Engineer fast, scalable web, mobile, and CRM solutions in transparent sprints.",
+      "Engineer fast, scalable AI agents, mobile apps, and CRM workflows in transparent sprints.",
   },
   {
     number: "05",
@@ -51,25 +51,26 @@ export function Process() {
       className="relative overflow-hidden bg-transparent py-20 sm:py-24"
     >
       <Container>
-        {/* Minimal editorial header matching reference */}
         <Reveal>
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5eead4]">
               Our Process
             </p>
             <div
               aria-hidden="true"
-              className="mt-3 h-0.5 w-8 rounded-full bg-[#0d57b8]"
+              className="mt-3 h-0.5 w-10 rounded-full bg-gradient-to-r from-[#006466] via-[#2dd4bf] to-[#4d194d]"
             />
-            <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#071a38] sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
               A smarter way
               <br />
-              to <span className="text-[#f57c00]">move forward.</span>
+              to{" "}
+              <span className="bg-gradient-to-r from-[#5eead4] via-[#2dd4bf] to-[#d8b4fe] bg-clip-text text-transparent">
+                move forward.
+              </span>
             </h2>
           </div>
         </Reveal>
 
-        {/* Minimal 5-step horizontal flow with oversized clipped numerals */}
         <Reveal delay={90}>
           <ol className="mt-14 grid grid-cols-1 gap-y-12 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-5 lg:gap-x-6">
             {steps.map((step, idx) => {
@@ -88,8 +89,8 @@ export function Process() {
                     <span
                       className={`select-none text-[5.5rem] font-black leading-[0.82] tracking-tighter tabular-nums transition-all duration-500 ease-out sm:text-[6.25rem] ${
                         isActive
-                          ? "-translate-y-1 text-[#0d57b8]"
-                          : "translate-y-2 text-slate-300/90 group-hover:translate-y-0 group-hover:text-[#0d57b8]/80"
+                          ? "-translate-y-1 text-[#2dd4bf]"
+                          : "translate-y-2 text-[#1b3a4b] group-hover:translate-y-0 group-hover:text-[#006466]"
                       }`}
                     >
                       {step.number}
@@ -97,10 +98,10 @@ export function Process() {
                   </div>
 
                   {/* Thin animated progress baseline connecting the step flow */}
-                  <div className="relative mt-1 h-[2px] w-full bg-slate-200/70">
+                  <div className="relative mt-1 h-[2px] w-full bg-[#144552]/70">
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-y-0 left-1/2 h-full -translate-x-1/2 rounded-full bg-[#f57c00] transition-all duration-500 ease-out ${
+                      className={`absolute inset-y-0 left-1/2 h-full -translate-x-1/2 rounded-full bg-gradient-to-r from-[#006466] via-[#2dd4bf] to-[#4d194d] transition-all duration-500 ease-out ${
                         isActive ? "w-16 opacity-100" : "w-0 opacity-0"
                       }`}
                     />
@@ -112,22 +113,22 @@ export function Process() {
                       <Icon
                         className={`h-4 w-4 transition-colors duration-300 ${
                           isActive
-                            ? "text-[#f57c00]"
-                            : "text-slate-400 group-hover:text-[#f57c00]"
+                            ? "text-[#2dd4bf]"
+                            : "text-slate-400 group-hover:text-[#2dd4bf]"
                         }`}
                       />
                       <h3
                         className={`text-base font-bold transition-colors duration-300 ${
                           isActive
-                            ? "text-[#0d57b8]"
-                            : "text-[#071a38] group-hover:text-[#0d57b8]"
+                            ? "text-[#5eead4]"
+                            : "text-white group-hover:text-[#5eead4]"
                         }`}
                       >
                         {step.title}
                       </h3>
                     </div>
 
-                    <p className="mt-2.5 max-w-[220px] text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+                    <p className="mt-2.5 max-w-[220px] text-xs leading-relaxed text-slate-300 sm:text-[13px]">
                       {step.description}
                     </p>
                   </div>

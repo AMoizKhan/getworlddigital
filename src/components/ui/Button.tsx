@@ -14,11 +14,11 @@ type ButtonProps = {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#0d57b8] text-white shadow-md shadow-blue-600/25 hover:bg-[#09438f] hover:shadow-lg hover:shadow-blue-600/30 active:scale-[0.98]",
+    "bg-gradient-to-r from-[#006466] via-[#0b525b] to-[#3e1f47] text-white shadow-md shadow-[#006466]/30 hover:from-[#065a60] hover:via-[#144552] hover:to-[#4d194d] hover:shadow-lg hover:shadow-[#006466]/40 active:scale-[0.98]",
   secondary:
-    "border border-slate-300 bg-white text-[#071a38] shadow-xs hover:border-[#0d57b8]/40 hover:bg-[#f5f8ff] hover:text-[#0d57b8] active:scale-[0.98]",
+    "border border-[#144552]/30 bg-white text-[#212f45] shadow-xs hover:border-[#006466] hover:bg-[#f0f9f9] hover:text-[#006466] active:scale-[0.98]",
   ghost:
-    "bg-[#eef3ff] text-[#0d57b8] hover:bg-[#e1ebff] active:scale-[0.98]",
+    "border border-[#006466]/40 bg-[#006466]/15 text-[#5eead4] hover:bg-[#006466]/30 hover:text-white active:scale-[0.98]",
 };
 
 export function Button({

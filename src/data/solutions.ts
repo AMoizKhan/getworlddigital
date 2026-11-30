@@ -18,7 +18,7 @@ export const solutions: Solution[] = [
     slug: "managed-it-services",
     title: "Managed IT Services",
     tagline: "Proactive infrastructure, cloud security & reliable IT operations",
-    image: "/portfolio/crm-analytics.webp",
+    image: "/portfolio/case-crm-metrosync.png",
     shortDescription:
       "Reliable, proactive IT management, cloud infrastructure, and cybersecurity that keep your business running smoothly.",
     overview:
@@ -127,7 +127,7 @@ export const solutions: Solution[] = [
     slug: "ai-automation",
     title: "AI Automation",
     tagline: "Intelligent workflows & AI agents that eliminate repetitive busywork",
-    image: "/services/ui-ux-design.webp",
+    image: "/portfolio/case-custom-ai-erp.png",
     shortDescription:
       "Automate repetitive workflows, connect business tools, and deploy practical AI assistants that unlock faster growth.",
     overview:
@@ -236,7 +236,7 @@ export const solutions: Solution[] = [
     slug: "seo-ppc",
     title: "SEO & PPC",
     tagline: "High-intent search visibility & precision paid acquisition",
-    image: "/services/digital-marketing.webp",
+    image: "/portfolio/case-retail-ai.png",
     shortDescription:
       "Get found by ready-to-buy customers and turn targeted search traffic into predictable, measurable revenue.",
     overview:
@@ -345,7 +345,7 @@ export const solutions: Solution[] = [
     slug: "front-desk-solutions",
     title: "Front-Desk Solutions",
     tagline: "Smart client reception, scheduling & omnichannel support systems",
-    image: "/portfolio/healthcare-portal.webp",
+    image: "/portfolio/case-voice-clinic.png",
     shortDescription:
       "Smart front-desk workflows, digital intake, and responsive customer support systems for seamless client engagement.",
     overview:

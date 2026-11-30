@@ -64,10 +64,10 @@ const variantStyles: Record<
     bar: "bg-amber-500",
   },
   info: {
-    border: "border-[#dbe6ff]",
-    iconBg: "bg-[#eef3ff]",
-    iconColor: "text-[#0d57b8]",
-    bar: "bg-[#0d57b8]",
+    border: "border-[#006466]/35",
+    iconBg: "bg-[#e6f3f3]",
+    iconColor: "text-[#006466]",
+    bar: "bg-[#006466]",
   },
 };
 
@@ -145,7 +145,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   <ToastIcon variant={item.variant} />
                 </span>
                 <div className="min-w-0 flex-1 pr-2">
-                  <p className="text-sm font-bold text-[#071a38]">
+                  <p className="text-sm font-bold text-[#212f45]">
                     {item.title}
                   </p>
                   {item.description ? (

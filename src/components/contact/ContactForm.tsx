@@ -133,21 +133,19 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-emerald-200/80 bg-white px-6 py-12 text-center">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md shadow-emerald-500/25">
+      <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-[#006466]/50 bg-[#0f1826]/80 px-6 py-12 text-center">
+        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#006466] to-[#4d194d] text-white shadow-lg shadow-[#006466]/35">
           <CheckCircle2 className="h-7 w-7" />
         </div>
-        <h3 className="text-xl font-bold text-[#071a38]">
-          Inquiry Received!
-        </h3>
-        <p className="mt-2 max-w-md text-sm text-slate-600">
-          Thank you, <span className="font-semibold text-[#071a38]">{name}</span>
+        <h3 className="text-xl font-bold text-white">Inquiry Received!</h3>
+        <p className="mt-2 max-w-md text-sm text-slate-300">
+          Thank you, <span className="font-semibold text-[#5eead4]">{name}</span>
           . Our team will review your project brief and follow up at{" "}
-          <span className="font-semibold text-[#071a38]">{email}</span> within
+          <span className="font-semibold text-[#5eead4]">{email}</span> within
           one business day.
         </p>
         <div className="mt-6">
-          <Button variant="secondary" onClick={handleReset}>
+          <Button variant="ghost" onClick={handleReset}>
             Send Another Message
           </Button>
         </div>
@@ -156,18 +154,18 @@ export function ContactForm() {
   }
 
   const getInputClasses = (hasError?: string) =>
-    `w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#071a38] placeholder:text-slate-400 outline-none transition-all duration-200 ${
+    `w-full rounded-xl border bg-[#0f1826]/80 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 outline-none transition-all duration-200 ${
       hasError
-        ? "border-rose-400 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10"
-        : "border-slate-200 focus:border-[#0d57b8] focus:ring-4 focus:ring-[#0d57b8]/10"
+        ? "border-rose-400 focus:border-rose-400 focus:ring-4 focus:ring-rose-500/15"
+        : "border-[#144552] focus:border-[#2dd4bf] focus:bg-[#0f1826] focus:ring-4 focus:ring-[#006466]/30"
     }`;
 
   return (
     <form className="mt-6 space-y-5" onSubmit={handleSubmit} noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm">
-          <span className="mb-1.5 block font-semibold text-[#071a38]">
-            Full Name <span className="text-rose-500">*</span>
+          <span className="mb-1.5 block font-semibold text-slate-100">
+            Full Name <span className="text-rose-400">*</span>
           </span>
           <input
             type="text"
@@ -182,15 +180,15 @@ export function ContactForm() {
             className={getInputClasses(errors.name)}
           />
           {errors.name ? (
-            <span className="mt-1 block text-xs font-medium text-rose-600">
+            <span className="mt-1 block text-xs font-medium text-rose-400">
               {errors.name}
             </span>
           ) : null}
         </label>
 
         <label className="block text-sm">
-          <span className="mb-1.5 block font-semibold text-[#071a38]">
-            Email <span className="text-rose-500">*</span>
+          <span className="mb-1.5 block font-semibold text-slate-100">
+            Email <span className="text-rose-400">*</span>
           </span>
           <input
             type="email"
@@ -205,7 +203,7 @@ export function ContactForm() {
             className={getInputClasses(errors.email)}
           />
           {errors.email ? (
-            <span className="mt-1 block text-xs font-medium text-rose-600">
+            <span className="mt-1 block text-xs font-medium text-rose-400">
               {errors.email}
             </span>
           ) : null}
@@ -214,7 +212,7 @@ export function ContactForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm">
-          <span className="mb-1.5 block font-semibold text-[#071a38]">
+          <span className="mb-1.5 block font-semibold text-slate-100">
             Phone Number
           </span>
           <input
@@ -230,14 +228,14 @@ export function ContactForm() {
             className={getInputClasses(errors.phone)}
           />
           {errors.phone ? (
-            <span className="mt-1 block text-xs font-medium text-rose-600">
+            <span className="mt-1 block text-xs font-medium text-rose-400">
               {errors.phone}
             </span>
           ) : null}
         </label>
 
         <label className="block text-sm">
-          <span className="mb-1.5 block font-semibold text-[#071a38]">
+          <span className="mb-1.5 block font-semibold text-slate-100">
             Company
           </span>
           <input
@@ -254,12 +252,13 @@ export function ContactForm() {
       <div className="block text-sm">
         <label
           htmlFor="contact-service"
-          className="mb-1.5 block font-semibold text-[#071a38]"
+          className="mb-1.5 block font-semibold text-slate-100"
         >
-          Service Interest <span className="text-rose-500">*</span>
+          Service Interest <span className="text-rose-400">*</span>
         </label>
         <ServiceSelect
           id="contact-service"
+          tone="dark"
           value={service}
           onChange={(val) => {
             setService(val);
@@ -271,15 +270,15 @@ export function ContactForm() {
           hasError={Boolean(errors.service)}
         />
         {errors.service ? (
-          <span className="mt-1 block text-xs font-medium text-rose-600">
+          <span className="mt-1 block text-xs font-medium text-rose-400">
             {errors.service}
           </span>
         ) : null}
       </div>
 
       <label className="block text-sm">
-        <span className="mb-1.5 block font-semibold text-[#071a38]">
-          Project Details <span className="text-rose-500">*</span>
+        <span className="mb-1.5 block font-semibold text-slate-100">
+          Project Details <span className="text-rose-400">*</span>
         </span>
         <textarea
           name="message"
@@ -294,7 +293,7 @@ export function ContactForm() {
           className={`${getInputClasses(errors.message)} resize-y`}
         />
         {errors.message ? (
-          <span className="mt-1 block text-xs font-medium text-rose-600">
+          <span className="mt-1 block text-xs font-medium text-rose-400">
             {errors.message}
           </span>
         ) : null}
@@ -302,7 +301,9 @@ export function ContactForm() {
 
       <Button
         type="submit"
-        className={submitting ? "pointer-events-none opacity-80" : ""}
+        className={`w-full py-3.5 sm:w-auto ${
+          submitting ? "pointer-events-none opacity-80" : ""
+        }`}
       >
         {submitting ? (
           <>
