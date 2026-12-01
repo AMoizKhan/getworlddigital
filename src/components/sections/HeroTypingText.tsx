@@ -45,12 +45,12 @@ export function HeroTypingText() {
 
   return (
     <span className="inline-flex min-h-[1.15em] items-center">
-      <span className="bg-gradient-to-r from-[#5eead4] via-[#2dd4bf] to-[#d8b4fe] bg-clip-text text-transparent">
+      <span className="bg-gradient-to-r from-[#38bdf8] via-[#22d3ee] to-[#4ade80] bg-clip-text text-transparent">
         {displayed}
       </span>
       <span
         aria-hidden="true"
-        className="ml-1 inline-block h-[0.92em] w-[3px] animate-pulse rounded-full bg-[#2dd4bf] shadow-[0_0_10px_#2dd4bf]"
+        className="ml-1 inline-block h-[0.92em] w-[3px] animate-pulse rounded-full bg-[#4ade80] shadow-[0_0_10px_#4ade80]"
       />
     </span>
   );

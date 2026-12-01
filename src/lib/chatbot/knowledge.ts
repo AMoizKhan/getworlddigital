@@ -16,12 +16,7 @@ export const COMPANY_CONTACT = {
   contactPage: "/contact",
 };
 
-const CORE_TEAM = [
-  "Alex Rivera — Founder & Strategy",
-  "Morgan Lee — Head of Design",
-  "Jordan Blake — Engineering Lead",
-  "Casey Nguyen — Growth Marketing",
-];
+const CORE_TEAM = ["Junaid Zaman — Founder & CEO of Get World Digital"];
 
 const DELIVERY_PROCESS = [
   "01 Discovery — Understand business goals, audience, constraints, and key success metrics.",
@@ -111,8 +106,9 @@ COMPANY OVERVIEW & ABOUT US
 - Mission: Help organizations launch and scale digital products that create measurable business impact through craft, clarity, and collaboration.
 - Vision: Become the trusted digital partner for ambitious brands that want strategy, design, engineering, and growth in one accountable team.
 - Core Values: Innovation, Transparency, Quality, Partnership.
-- Track Record: 10+ Years Experience, 250+ Projects Delivered, 120+ Global Clients, 15 Industry Awards.
-- Trustpilot Rating: Excellent — 4.9/5 based on 120+ client reviews (${testimonials.length} featured 5-star client testimonials on site).
+- Founder & CEO: Junaid Zaman (5+ years leading AI automation, chatbot, CRM, and digital product engineering)
+- Track Record: 5+ Years Experience, 150+ Projects Delivered, 120+ Global Clients.
+- Trustpilot Rating: Excellent — 4.7/5 based on 120+ verified client reviews (${testimonials.length} featured client reviews on site).
 - Industries Served: ${industries.join(", ")}.
 - Core Leadership Team: ${CORE_TEAM.join(" | ")}.
 - 5-Step Delivery Process: ${DELIVERY_PROCESS.join(" | ")}.
@@ -233,7 +229,7 @@ export function buildFallbackResponse(
     lower.includes("case stud") ||
     lower.includes("previous work")
   ) {
-    return `Get World Digital has delivered **250+ projects** for **120+ global clients** (rated **4.9/5 on Trustpilot**). Featured work includes **Swappo** (50K+ downloads mobile app), **MetroSync Control** (real-time AI CRM dashboard), **Enduring Hearts Healthcare** (60% fewer phone calls), and **Northline Apparel** (+42% conversions). You can explore them on our **/work** page—which industry is your business in?`;
+    return `Get World Digital has delivered **150+ projects** for **120+ global clients** (rated **4.7/5 on Trustpilot**). Featured work includes **Swappo** (50K+ downloads mobile app), **MetroSync Control** (real-time AI CRM dashboard), **Enduring Hearts Healthcare** (60% fewer phone calls), and **Northline Apparel** (+42% conversions). You can explore them on our **/portfolio** page—which industry is your business in?`;
   }
 
   // Contact / hire / consultation
@@ -249,14 +245,16 @@ export function buildFallbackResponse(
     return `You can connect directly with our team at **${COMPANY_CONTACT.email}** or **${COMPANY_CONTACT.phone}** (${COMPANY_CONTACT.hours}), or submit a brief anytime on our **/contact** page. We respond within one business day!`;
   }
 
-  // About / team
+  // About / team / founder
   if (
     lower.includes("about") ||
     lower.includes("who are you") ||
     lower.includes("team") ||
+    lower.includes("founder") ||
+    lower.includes("junaid") ||
     lower.includes("experience")
   ) {
-    return `**${COMPANY_CONTACT.name}** brings **10+ years of experience**, **250+ delivered projects**, and a **4.9/5 Trustpilot rating** across startups and enterprises. Our core leadership spans strategy, design, engineering, and growth marketing. How can we help your business today?`;
+    return `**${COMPANY_CONTACT.name}**, founded by **Junaid Zaman**, brings **5+ years of experience**, **150+ delivered projects**, and a **4.7/5 Trustpilot rating** across startups and enterprises. Our team specializes in AI chatbots, voice receptionists, CRM automation, and mobile apps. How can we help your business today?`;
   }
 
   // General services overview

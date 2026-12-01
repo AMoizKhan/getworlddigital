@@ -1,7 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import ExcelJS from "exceljs";
-import { JWT } from "google-auth-library";
+import {
+  appendLeadToGoogleSheet,
+  getGoogleSheetsConfigStatus,
+} from "@/lib/googleSheets";
 import { resolveWritableLeadsDir } from "./chatbotLeadsTxt";
 
 export type LeadRecordInput = {
@@ -132,63 +135,27 @@ async function appendToLocalExcel(rowValues: string[]): Promise<string> {
   return filePath;
 }
 
-async function appendToGoogleSheets(rowValues: string[]): Promise<boolean> {
-  const spreadsheetId = process.env.GOOGLE_SHEET_ID?.trim();
-  const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
-  const privateKeyRaw = process.env.GOOGLE_PRIVATE_KEY?.trim();
-
-  if (!spreadsheetId || !clientEmail || !privateKeyRaw) {
+async function appendToGoogleSheets(
+  leadId: string,
+  timestamp: string,
+  input: LeadRecordInput
+): Promise<boolean> {
+  const status = getGoogleSheetsConfigStatus();
+  if (!status.hasEmail || !status.hasPrivateKey || !status.hasSheetId) {
     return false;
   }
 
-  const privateKey = privateKeyRaw.replace(/\\n/g, "\n");
-  const auth = new JWT({
-    email: clientEmail,
-    key: privateKey,
-    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+  await appendLeadToGoogleSheet({
+    leadId,
+    timestamp,
+    name: input.name.trim(),
+    email: input.email.trim(),
+    phone: input.phone?.trim() || "—",
+    company: input.company?.trim() || "—",
+    service: input.service.trim() || "General Inquiry",
+    message: input.problemSummary.trim() || "—",
+    source: input.source,
   });
-
-  const { token } = await auth.getAccessToken();
-  if (!token) {
-    throw new Error("Unable to acquire Google Sheets access token.");
-  }
-
-  const baseUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values`;
-  const authHeaders = {
-    Authorization: `Bearer ${token}`,
-    "Content-Type": "application/json",
-  };
-
-  // Ensure header row exists if sheet is empty
-  const headerRange = encodeURIComponent(`${SHEET_NAME}!A1:I1`);
-  const existingRes = await fetch(`${baseUrl}/${headerRange}`, {
-    headers: authHeaders,
-  });
-
-  if (existingRes.ok) {
-    const existingData = (await existingRes.json()) as { values?: string[][] };
-    if (!existingData.values || existingData.values.length === 0) {
-      await fetch(`${baseUrl}/${headerRange}?valueInputOption=RAW`, {
-        method: "PUT",
-        headers: authHeaders,
-        body: JSON.stringify({ values: [HEADERS] }),
-      });
-    }
-  }
-
-  const appendRange = encodeURIComponent(`${SHEET_NAME}!A:I`);
-  const appendRes = await fetch(
-    `${baseUrl}/${appendRange}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
-    {
-      method: "POST",
-      headers: authHeaders,
-      body: JSON.stringify({ values: [rowValues] }),
-    }
-  );
-
-  if (!appendRes.ok) {
-    throw new Error(`Google Sheets API responded with ${appendRes.status}`);
-  }
 
   return true;
 }
@@ -215,7 +182,7 @@ export async function saveLead(input: LeadRecordInput): Promise<SavedLeadResult>
 
   // 1. Try Google Sheets if configured
   try {
-    savedToGoogleSheets = await appendToGoogleSheets(rowValues);
+    savedToGoogleSheets = await appendToGoogleSheets(leadId, timestamp, input);
   } catch (err) {
     warnings.push(
       `Google Sheets sync skipped: ${err instanceof Error ? err.message : "unknown error"}`

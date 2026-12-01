@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body
         suppressHydrationWarning
-        className="relative flex min-h-full flex-col bg-[#162033] text-slate-100"
+        className="relative flex min-h-full flex-col bg-[#040d1d] text-slate-100"
       >
         {/* Unified fixed dark AI automation background across all pages */}
         <div

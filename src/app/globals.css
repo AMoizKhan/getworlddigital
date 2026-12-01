@@ -1,29 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* Official AI Automation 10-Color Palette */
-  --stormy-teal: #006466;
-  --dark-teal: #065a60;
-  --dark-teal-2: #0b525b;
-  --dark-teal-3: #144552;
-  --charcoal-blue: #1b3a4b;
-  --deep-space-blue: #212f45;
-  --space-indigo: #272640;
-  --midnight-violet: #312244;
-  --midnight-violet-2: #3e1f47;
-  --deep-purple: #4d194d;
+  /* Official GWD Cyber Globe Palette — Deep Cosmic Navy, Electric Blue & Neon Green */
+  --cyber-void: #030a18;
+  --cyber-navy: #061428;
+  --cyber-slate: #0b1e38;
+  --cyber-border: #123357;
+  --electric-blue: #0095ff;
+  --electric-sky: #38bdf8;
+  --neon-green: #22c55e;
+  --neon-lime: #4ade80;
 
   /* Semantic Surface & Text Tokens */
-  --background: #162033;
+  --background: #040d1d;
   --foreground: #f1f5f9;
-  --surface-dark: #212f45;
-  --surface-dark-alt: #272640;
+  --surface-dark: #0a1930;
+  --surface-dark-alt: #0d223f;
   --surface-light: #f4f8f9;
   --surface-card-light: #ffffff;
-  --brand: #006466;
-  --brand-hover: #065a60;
-  --brand-accent: #4d194d;
-  --brand-glow: #2dd4bf;
+  --brand: #0284c7;
+  --brand-hover: #0ea5e9;
+  --brand-accent: #22c55e;
+  --brand-glow: #38bdf8;
 }
 
 @theme inline {

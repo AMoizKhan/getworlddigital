@@ -53,18 +53,18 @@ export function Process() {
       <Container>
         <Reveal>
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5eead4]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#38bdf8]">
               Our Process
             </p>
             <div
               aria-hidden="true"
-              className="mt-3 h-0.5 w-10 rounded-full bg-gradient-to-r from-[#006466] via-[#2dd4bf] to-[#4d194d]"
+              className="mt-3 h-0.5 w-10 rounded-full bg-gradient-to-r from-[#0284c7] via-[#4ade80] to-[#16a34a]"
             />
             <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
               A smarter way
               <br />
               to{" "}
-              <span className="bg-gradient-to-r from-[#5eead4] via-[#2dd4bf] to-[#d8b4fe] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#38bdf8] via-[#22d3ee] to-[#4ade80] bg-clip-text text-transparent">
                 move forward.
               </span>
             </h2>
@@ -89,8 +89,8 @@ export function Process() {
                     <span
                       className={`select-none text-[5.5rem] font-black leading-[0.82] tracking-tighter tabular-nums transition-all duration-500 ease-out sm:text-[6.25rem] ${
                         isActive
-                          ? "-translate-y-1 text-[#2dd4bf]"
-                          : "translate-y-2 text-[#1b3a4b] group-hover:translate-y-0 group-hover:text-[#006466]"
+                          ? "-translate-y-1 text-[#4ade80]"
+                          : "translate-y-2 text-[#0d2542] group-hover:translate-y-0 group-hover:text-[#0284c7]"
                       }`}
                     >
                       {step.number}
@@ -98,10 +98,10 @@ export function Process() {
                   </div>
 
                   {/* Thin animated progress baseline connecting the step flow */}
-                  <div className="relative mt-1 h-[2px] w-full bg-[#144552]/70">
+                  <div className="relative mt-1 h-[2px] w-full bg-[#12355b]/70">
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-y-0 left-1/2 h-full -translate-x-1/2 rounded-full bg-gradient-to-r from-[#006466] via-[#2dd4bf] to-[#4d194d] transition-all duration-500 ease-out ${
+                      className={`absolute inset-y-0 left-1/2 h-full -translate-x-1/2 rounded-full bg-gradient-to-r from-[#0284c7] via-[#4ade80] to-[#16a34a] transition-all duration-500 ease-out ${
                         isActive ? "w-16 opacity-100" : "w-0 opacity-0"
                       }`}
                     />
@@ -113,15 +113,15 @@ export function Process() {
                       <Icon
                         className={`h-4 w-4 transition-colors duration-300 ${
                           isActive
-                            ? "text-[#2dd4bf]"
-                            : "text-slate-400 group-hover:text-[#2dd4bf]"
+                            ? "text-[#4ade80]"
+                            : "text-slate-400 group-hover:text-[#4ade80]"
                         }`}
                       />
                       <h3
                         className={`text-base font-bold transition-colors duration-300 ${
                           isActive
-                            ? "text-[#5eead4]"
-                            : "text-white group-hover:text-[#5eead4]"
+                            ? "text-[#38bdf8]"
+                            : "text-white group-hover:text-[#38bdf8]"
                         }`}
                       >
                         {step.title}

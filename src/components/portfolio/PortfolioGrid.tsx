@@ -31,8 +31,8 @@ export function PortfolioGrid() {
               onClick={() => setSelectedIndustry(industry)}
               className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 ${
                 active
-                  ? "bg-gradient-to-r from-[#006466] via-[#0b525b] to-[#4d194d] text-white shadow-md shadow-[#006466]/35 ring-1 ring-white/20"
-                  : "border border-[#144552] bg-[#1a263b]/80 text-slate-200 backdrop-blur-sm hover:border-[#006466] hover:text-[#5eead4]"
+                  ? "bg-gradient-to-r from-[#0284c7] via-[#0d9488] to-[#16a34a] text-white shadow-md shadow-[#0284c7]/35 ring-1 ring-white/20"
+                  : "border border-[#12355b] bg-[#081629]/80 text-slate-200 backdrop-blur-sm hover:border-[#0284c7] hover:text-[#38bdf8]"
               }`}
             >
               {industry}
@@ -49,7 +49,7 @@ export function PortfolioGrid() {
             tone="dark"
             className="flex h-full flex-col overflow-hidden rounded-3xl p-0"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#144552]/70 bg-[#131e30]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#12355b]/70 bg-[#061224]">
               <Image
                 src={project.image}
                 alt={`${project.title} — ${project.client}`}
@@ -57,13 +57,13 @@ export function PortfolioGrid() {
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#162236]/75 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-80" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051020]/75 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-80" />
               <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-full border border-[#2dd4bf]/35 bg-[#131e30]/90 px-3 py-1 text-xs font-semibold text-[#5eead4] shadow-sm backdrop-blur-md">
+                <span className="inline-flex items-center rounded-full border border-[#4ade80]/35 bg-[#061224]/90 px-3 py-1 text-xs font-semibold text-[#38bdf8] shadow-sm backdrop-blur-md">
                   {project.industry}
                 </span>
                 {project.featured ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#006466] to-[#4d194d] px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#0284c7] to-[#16a34a] px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
                     <Sparkles className="h-3 w-3" />
                     Featured
                   </span>
@@ -72,11 +72,11 @@ export function PortfolioGrid() {
             </div>
 
             <div className="flex flex-1 flex-col p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.09em] text-[#d8b4fe]">
+              <p className="text-xs font-semibold uppercase tracking-[0.09em] text-[#4ade80]">
                 {project.client}
               </p>
 
-              <h2 className="mt-1.5 text-xl font-bold text-white transition-colors group-hover:text-[#5eead4]">
+              <h2 className="mt-1.5 text-xl font-bold text-white transition-colors group-hover:text-[#38bdf8]">
                 {project.title}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
@@ -87,14 +87,14 @@ export function PortfolioGrid() {
                 {project.services.map((service) => (
                   <span
                     key={service}
-                    className="rounded-lg border border-[#144552] bg-[#131e30]/80 px-2.5 py-1 text-xs font-medium text-slate-200"
+                    className="rounded-lg border border-[#12355b] bg-[#061224]/80 px-2.5 py-1 text-xs font-medium text-slate-200"
                   >
                     {service}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-5 border-t border-[#144552]/60 pt-4">
+              <div className="mt-5 border-t border-[#12355b]/60 pt-4">
                 <p className="text-xs font-bold uppercase tracking-[0.08em] text-slate-400">
                   Key Results
                 </p>
@@ -104,7 +104,7 @@ export function PortfolioGrid() {
                       key={result}
                       className="flex items-start gap-2 text-sm font-medium text-slate-200"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2dd4bf]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4ade80]" />
                       <span>{result}</span>
                     </li>
                   ))}

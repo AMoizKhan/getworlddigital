@@ -1,36 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, Compass, Eye, Sparkles, Users } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Bot,
+  Briefcase,
+  Clock,
+  Compass,
+  Eye,
+  Sparkles,
+} from "lucide-react";
 import { Button, Card, Container, Reveal, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about GetWorldDigital — our mission, vision, and team overview.",
+    "Meet Junaid Zaman, Founder & CEO of Get World Digital — 5+ years of experience and 150+ AI automation, CRM, and digital product projects delivered.",
 };
-
-const team = [
-  {
-    name: "Alex Rivera",
-    role: "Founder & Strategy",
-    avatar: "/testimonials/client-2.webp",
-  },
-  {
-    name: "Morgan Lee",
-    role: "Head of Design",
-    avatar: "/testimonials/client-1.webp",
-  },
-  {
-    name: "Jordan Blake",
-    role: "Engineering Lead",
-    avatar: "/testimonials/client-5.webp",
-  },
-  {
-    name: "Casey Nguyen",
-    role: "Growth Marketing",
-    avatar: "/testimonials/client-6.webp",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -39,22 +25,46 @@ export default function AboutPage() {
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006466]/60 bg-[#006466]/20 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#5eead4] backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0284c7]/60 bg-[#0284c7]/20 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#38bdf8] backdrop-blur-sm">
+                <Sparkles className="h-3.5 w-3.5 text-[#4ade80]" />
                 About Us · Innovate · Automate · Grow
               </span>
               <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-                Real people building AI systems that move businesses{" "}
-                <span className="bg-gradient-to-r from-[#5eead4] via-[#2dd4bf] to-[#d8b4fe] bg-clip-text text-transparent">
+                Founded by Junaid Zaman to build AI systems that move businesses{" "}
+                <span className="bg-gradient-to-r from-[#38bdf8] via-[#22d3ee] to-[#4ade80] bg-clip-text text-transparent">
                   forward.
                 </span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                We bring strategy, AI automation, modern engineering, and growth
-                marketing together under one roof so ambitious teams can ship
-                faster and scale with confidence.
+                Get World Digital is an AI automation and digital engineering
+                company with{" "}
+                <strong className="font-semibold text-[#38bdf8]">
+                  5+ years of experience
+                </strong>{" "}
+                and{" "}
+                <strong className="font-semibold text-[#4ade80]">
+                  150+ projects delivered
+                </strong>
+                . Founded by{" "}
+                <strong className="font-semibold text-white">
+                  Junaid Zaman
+                </strong>
+                , we build practical AI chatbots, voice receptionists, CRM
+                workflows, and mobile applications that drive measurable growth.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#12355b] bg-[#081629]/85 px-4 py-2 text-xs font-semibold text-slate-200">
+                  <Clock className="h-4 w-4 text-[#38bdf8]" />
+                  5+ Years Experience
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#12355b] bg-[#081629]/85 px-4 py-2 text-xs font-semibold text-slate-200">
+                  <Briefcase className="h-4 w-4 text-[#4ade80]" />
+                  150+ Projects Delivered
+                </span>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/contact">
                   Work With Us
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -65,17 +75,50 @@ export default function AboutPage() {
               </div>
             </div>
 
+            {/* Founder Junaid Zaman + AI Bot Companion Showcase */}
             <div className="lg:col-span-6">
-              <div className="group overflow-hidden rounded-3xl border border-[#144552]/80 bg-[#1a263b]/80 p-3 shadow-2xl shadow-black/40 backdrop-blur-md">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#131e30]">
-                  <Image
-                    src="/home/about-team-people.jpg"
-                    alt="Get World Digital senior engineering and AI strategy team collaborating"
-                    fill
-                    loading="eager"
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
+              <div className="relative overflow-hidden rounded-3xl border border-[#12355b]/90 bg-[#081629]/85 p-3.5 shadow-2xl shadow-black/45 backdrop-blur-md">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#38bdf8]/30 bg-[#061224]">
+                    <Image
+                      src="/home/founder-junaid-zaman.jpg"
+                      alt="Junaid Zaman — Founder and CEO of Get World Digital"
+                      fill
+                      loading="eager"
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040d1d]/90 via-transparent to-transparent" />
+                    <div className="absolute inset-x-3 bottom-3 rounded-xl border border-[#38bdf8]/30 bg-[#061428]/90 px-3 py-2 backdrop-blur-md">
+                      <p className="text-xs font-bold text-white sm:text-sm">
+                        Junaid Zaman
+                      </p>
+                      <p className="text-[11px] font-semibold text-[#38bdf8]">
+                        Founder &amp; CEO
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#4ade80]/30 bg-[#061224]">
+                    <Image
+                      src="/home/founder-ai-bot.jpg"
+                      alt="Get World Digital AI Bot Automation Companion"
+                      fill
+                      loading="eager"
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040d1d]/90 via-transparent to-transparent" />
+                    <div className="absolute inset-x-3 bottom-3 rounded-xl border border-[#4ade80]/30 bg-[#061428]/90 px-3 py-2 backdrop-blur-md">
+                      <p className="flex items-center gap-1.5 text-xs font-bold text-white sm:text-sm">
+                        <Bot className="h-3.5 w-3.5 text-[#4ade80]" />
+                        GWD AI Bot
+                      </p>
+                      <p className="text-[11px] font-semibold text-[#4ade80]">
+                        24/7 Autonomous Agent
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -84,84 +127,114 @@ export default function AboutPage() {
       </section>
 
       <Section
-        eyebrow="Purpose & Direction"
+        eyebrow="Our Company"
         title="Mission &"
         highlight="Vision."
-        subtitle="What guides every AI workflow and digital product we engineer for clients worldwide."
+        subtitle="What guides Get World Digital across every AI workflow, automation system, and digital product we deliver."
         tone="dark"
       >
         <div className="grid gap-6 lg:grid-cols-2">
           <Reveal>
             <Card tone="dark" className="h-full p-7">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#006466]/55 bg-[#006466]/25 text-[#5eead4] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#006466] group-hover:text-white">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#0284c7]/55 bg-[#0284c7]/25 text-[#38bdf8] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0284c7] group-hover:text-white">
                 <Compass className="h-6 w-6" />
               </div>
               <h3 className="text-xl font-bold text-white">Our Mission</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
                 Help organizations launch and scale AI &amp; digital products
-                that create measurable business impact through craft, clarity,
-                and collaboration.
+                that eliminate repetitive manual work and create measurable
+                business impact through craft, clarity, and reliability.
               </p>
             </Card>
           </Reveal>
 
           <Reveal delay={90}>
             <Card tone="dark" className="h-full p-7">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#4d194d]/70 bg-[#4d194d]/35 text-[#e9d5ff] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#4d194d] group-hover:text-white">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#16a34a]/70 bg-[#16a34a]/25 text-[#4ade80] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#16a34a] group-hover:text-white">
                 <Eye className="h-6 w-6" />
               </div>
               <h3 className="text-xl font-bold text-white">Our Vision</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
                 Become the trusted AI &amp; digital partner for ambitious brands
-                that want strategy, design, engineering, and growth in one
-                accountable team.
+                worldwide—delivering intelligent automation, CRM pipelines, and
+                modern software under one accountable roof.
               </p>
             </Card>
           </Reveal>
         </div>
       </Section>
 
+      {/* Founder Spotlight — Company & Founder Only */}
       <Section
-        eyebrow="Leadership"
+        eyebrow="Founder Spotlight"
         title="Meet the"
-        highlight="core team."
-        subtitle="Senior strategists, designers, engineers, and marketers focused on your outcomes."
+        highlight="Founder."
+        subtitle="Direct founder-led strategy and execution behind every Get World Digital partnership."
         align="center"
         tone="dark"
       >
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {team.map((member, idx) => (
-            <Reveal key={member.name} delay={idx * 75}>
-              <Card tone="dark" className="h-full p-7 text-center">
-                <div className="relative mx-auto mb-5 h-24 w-24 overflow-hidden rounded-full shadow-lg shadow-black/40 ring-2 ring-[#2dd4bf]/50 transition-transform duration-300 group-hover:scale-105 group-hover:ring-[#2dd4bf]">
+        <Reveal>
+          <Card
+            tone="dark"
+            interactive={false}
+            className="mx-auto max-w-4xl rounded-3xl p-7 text-left sm:p-10"
+          >
+            <div className="grid items-center gap-8 md:grid-cols-12">
+              <div className="flex flex-col items-center text-center md:col-span-4">
+                <div className="relative h-36 w-36 overflow-hidden rounded-full shadow-xl shadow-black/50 ring-2 ring-[#38bdf8]/70 sm:h-40 sm:w-40">
                   <Image
-                    src={member.avatar}
-                    alt={member.name}
+                    src="/home/founder-junaid-zaman.jpg"
+                    alt="Junaid Zaman — Founder & CEO of Get World Digital"
                     fill
-                    sizes="96px"
-                    className="object-cover"
+                    sizes="160px"
+                    className="object-cover object-top"
                   />
                 </div>
-                <p className="text-base font-bold text-white">{member.name}</p>
-                <p className="mt-1 text-sm font-medium text-[#5eead4]">
-                  {member.role}
+                <h3 className="mt-5 text-xl font-bold text-white">
+                  Junaid Zaman
+                </h3>
+                <p className="mt-1 text-sm font-semibold text-[#38bdf8]">
+                  Founder &amp; CEO
                 </p>
-                <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#144552] bg-[#1b3a4b]/70 px-3 py-1 text-xs font-medium text-slate-300">
-                  <Users className="h-3.5 w-3.5 text-[#5eead4]" />
-                  Delivery Lead
-                </div>
-              </Card>
-            </Reveal>
-          ))}
-        </div>
+                <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#22c55e]/40 bg-[#22c55e]/15 px-3 py-1 text-xs font-semibold text-[#4ade80]">
+                  <BadgeCheck className="h-3.5 w-3.5" />
+                  Get World Digital
+                </span>
+              </div>
 
-        <Reveal delay={220}>
-          <div className="mt-10 flex justify-center">
-            <Button href="/contact">
-              Work With Us
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Button>
-          </div>
+              <div className="space-y-4 md:col-span-8">
+                <p className="text-base leading-relaxed text-slate-200">
+                  Junaid Zaman founded{" "}
+                  <strong className="font-bold text-white">
+                    Get World Digital
+                  </strong>{" "}
+                  to bridge the gap between complex AI technology and real,
+                  everyday business growth. Over the past{" "}
+                  <strong className="font-semibold text-[#38bdf8]">
+                    5+ years
+                  </strong>
+                  , he has guided{" "}
+                  <strong className="font-semibold text-[#4ade80]">
+                    150+ projects
+                  </strong>{" "}
+                  from initial strategy through production deployment.
+                </p>
+                <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Whether designing a 24/7 AI chatbot, automating clinic and
+                  sales bookings via AI voice receptionists, unifying CRM
+                  pipelines, or shipping cross-platform mobile apps, Junaid
+                  remains directly focused on clean architecture, transparent
+                  delivery, and measurable client ROI.
+                </p>
+                <div className="pt-2">
+                  <Button href="/contact">
+                    Work With Us
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </Card>
         </Reveal>
       </Section>
     </>

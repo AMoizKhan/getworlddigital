@@ -83,13 +83,13 @@ export function ServiceSelect({
             ? hasError
               ? "border-rose-400 bg-[#0f1826]/85 text-white focus:border-rose-400 focus:ring-4 focus:ring-rose-500/15"
               : open
-                ? "border-[#2dd4bf] bg-[#0f1826] text-white ring-4 ring-[#006466]/30"
-                : "border-[#144552] bg-[#0f1826]/80 text-white hover:border-[#006466] focus:border-[#2dd4bf] focus:ring-4 focus:ring-[#006466]/25"
+                ? "border-[#4ade80] bg-[#0f1826] text-white ring-4 ring-[#0284c7]/30"
+                : "border-[#12355b] bg-[#0f1826]/80 text-white hover:border-[#0284c7] focus:border-[#4ade80] focus:ring-4 focus:ring-[#0284c7]/25"
             : hasError
               ? "border-rose-400 bg-white focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10"
               : open
-                ? "border-[#006466] bg-white ring-4 ring-[#006466]/14"
-                : "border-slate-200 bg-white hover:border-[#006466]/55 focus:border-[#006466] focus:ring-4 focus:ring-[#006466]/14"
+                ? "border-[#0284c7] bg-white ring-4 ring-[#0284c7]/14"
+                : "border-slate-200 bg-white hover:border-[#0284c7]/55 focus:border-[#0284c7] focus:ring-4 focus:ring-[#0284c7]/14"
         }`}
       >
         <span className="flex min-w-0 items-center gap-2.5">
@@ -97,8 +97,8 @@ export function ServiceSelect({
             <span
               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${
                 isDark
-                  ? "bg-[#006466]/35 text-[#5eead4]"
-                  : "bg-[#e6f3f3] text-[#006466]"
+                  ? "bg-[#0284c7]/35 text-[#38bdf8]"
+                  : "bg-[#e6f3f3] text-[#0284c7]"
               }`}
             >
               <ServiceIcon slug={selectedService.slug} className="h-3.5 w-3.5" />
@@ -107,8 +107,8 @@ export function ServiceSelect({
             <span
               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${
                 isDark
-                  ? "bg-[#4d194d]/50 text-[#e9d5ff]"
-                  : "bg-[#f5e8f5] text-[#4d194d]"
+                  ? "bg-[#16a34a]/50 text-[#86efac]"
+                  : "bg-[#f5e8f5] text-[#16a34a]"
               }`}
             >
               <Sparkles className="h-3.5 w-3.5" />
@@ -119,7 +119,7 @@ export function ServiceSelect({
               selectedService || isOtherSelected
                 ? isDark
                   ? "font-medium text-white"
-                  : "font-medium text-[#212f45]"
+                  : "font-medium text-[#091a30]"
                 : "text-slate-400"
             }`}
           >
@@ -129,7 +129,7 @@ export function ServiceSelect({
 
         <ChevronDown
           className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-            open ? (isDark ? "rotate-180 text-[#5eead4]" : "rotate-180 text-[#006466]") : ""
+            open ? (isDark ? "rotate-180 text-[#38bdf8]" : "rotate-180 text-[#0284c7]") : ""
           }`}
         />
       </button>
@@ -140,8 +140,8 @@ export function ServiceSelect({
           role="listbox"
           className={`absolute left-0 right-0 top-full z-50 mt-2 max-h-64 overflow-y-auto rounded-2xl border p-1.5 shadow-2xl ${
             isDark
-              ? "border-[#144552] bg-[#1a2538]/98 shadow-black/60 backdrop-blur-xl"
-              : "border-[#144552]/20 bg-white shadow-[#212f45]/20"
+              ? "border-[#12355b] bg-[#1a2538]/98 shadow-black/60 backdrop-blur-xl"
+              : "border-[#12355b]/20 bg-white shadow-[#091a30]/20"
           }`}
         >
           {services.map((item) => {
@@ -154,11 +154,11 @@ export function ServiceSelect({
                   className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors duration-150 ${
                     isDark
                       ? active
-                        ? "bg-[#006466]/35 font-semibold text-[#5eead4]"
-                        : "text-slate-200 hover:bg-[#272640]"
+                        ? "bg-[#0284c7]/35 font-semibold text-[#38bdf8]"
+                        : "text-slate-200 hover:bg-[#0d2340]"
                       : active
-                        ? "bg-[#e6f3f3] font-semibold text-[#006466]"
-                        : "text-[#212f45] hover:bg-[#f2f9f9]"
+                        ? "bg-[#e6f3f3] font-semibold text-[#0284c7]"
+                        : "text-[#091a30] hover:bg-[#f2f9f9]"
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
@@ -166,11 +166,11 @@ export function ServiceSelect({
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                         isDark
                           ? active
-                            ? "border-[#006466] bg-[#006466] text-white"
-                            : "border-[#144552] bg-[#212f45] text-[#5eead4]"
+                            ? "border-[#0284c7] bg-[#0284c7] text-white"
+                            : "border-[#12355b] bg-[#091a30] text-[#38bdf8]"
                           : active
-                            ? "border-[#006466] bg-[#006466] text-white"
-                            : "border-[#006466]/25 bg-white text-[#006466]"
+                            ? "border-[#0284c7] bg-[#0284c7] text-white"
+                            : "border-[#0284c7]/25 bg-white text-[#0284c7]"
                       }`}
                     >
                       <ServiceIcon slug={item.slug} className="h-3.5 w-3.5" />
@@ -180,7 +180,7 @@ export function ServiceSelect({
                   {active ? (
                     <Check
                       className={`h-4 w-4 shrink-0 ${
-                        isDark ? "text-[#5eead4]" : "text-[#4d194d]"
+                        isDark ? "text-[#38bdf8]" : "text-[#16a34a]"
                       }`}
                     />
                   ) : null}
@@ -193,7 +193,7 @@ export function ServiceSelect({
             role="option"
             aria-selected={isOtherSelected}
             className={`mt-1 border-t pt-1 ${
-              isDark ? "border-[#144552]/70" : "border-slate-100"
+              isDark ? "border-[#12355b]/70" : "border-slate-100"
             }`}
           >
             <button
@@ -202,11 +202,11 @@ export function ServiceSelect({
               className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors duration-150 ${
                 isDark
                   ? isOtherSelected
-                    ? "bg-[#4d194d]/45 font-semibold text-[#e9d5ff]"
-                    : "text-slate-200 hover:bg-[#312244]/70"
+                    ? "bg-[#16a34a]/45 font-semibold text-[#86efac]"
+                    : "text-slate-200 hover:bg-[#0c2b35]/70"
                   : isOtherSelected
-                    ? "bg-[#f6ebf6] font-semibold text-[#4d194d]"
-                    : "text-[#212f45] hover:bg-[#faf4fa]"
+                    ? "bg-[#f6ebf6] font-semibold text-[#16a34a]"
+                    : "text-[#091a30] hover:bg-[#faf4fa]"
               }`}
             >
               <span className="flex min-w-0 items-center gap-2.5">
@@ -214,11 +214,11 @@ export function ServiceSelect({
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                     isDark
                       ? isOtherSelected
-                        ? "border-[#4d194d] bg-[#4d194d] text-white"
-                        : "border-[#4d194d]/60 bg-[#312244] text-[#e9d5ff]"
+                        ? "border-[#16a34a] bg-[#16a34a] text-white"
+                        : "border-[#16a34a]/60 bg-[#0c2b35] text-[#86efac]"
                       : isOtherSelected
-                        ? "border-[#4d194d] bg-[#4d194d] text-white"
-                        : "border-[#4d194d]/25 bg-white text-[#4d194d]"
+                        ? "border-[#16a34a] bg-[#16a34a] text-white"
+                        : "border-[#16a34a]/25 bg-white text-[#16a34a]"
                   }`}
                 >
                   <Sparkles className="h-3.5 w-3.5" />
@@ -228,7 +228,7 @@ export function ServiceSelect({
               {isOtherSelected ? (
                 <Check
                   className={`h-4 w-4 shrink-0 ${
-                    isDark ? "text-[#e9d5ff]" : "text-[#4d194d]"
+                    isDark ? "text-[#86efac]" : "text-[#16a34a]"
                   }`}
                 />
               ) : null}

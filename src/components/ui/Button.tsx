@@ -14,11 +14,11 @@ type ButtonProps = {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-[#006466] via-[#0b525b] to-[#3e1f47] text-white shadow-md shadow-[#006466]/30 hover:from-[#065a60] hover:via-[#144552] hover:to-[#4d194d] hover:shadow-lg hover:shadow-[#006466]/40 active:scale-[0.98]",
+    "bg-gradient-to-r from-[#0284c7] via-[#0d9488] to-[#16a34a] text-white shadow-md shadow-[#0284c7]/30 hover:from-[#0369a1] hover:via-[#0f766e] hover:to-[#15803d] hover:shadow-lg hover:shadow-[#0284c7]/40 active:scale-[0.98]",
   secondary:
-    "border border-[#144552]/30 bg-white text-[#212f45] shadow-xs hover:border-[#006466] hover:bg-[#f0f9f9] hover:text-[#006466] active:scale-[0.98]",
+    "border border-[#12355b]/30 bg-white text-[#091a30] shadow-xs hover:border-[#0284c7] hover:bg-[#f0f9f9] hover:text-[#0284c7] active:scale-[0.98]",
   ghost:
-    "border border-[#006466]/40 bg-[#006466]/15 text-[#5eead4] hover:bg-[#006466]/30 hover:text-white active:scale-[0.98]",
+    "border border-[#0284c7]/40 bg-[#0284c7]/15 text-[#38bdf8] hover:bg-[#0284c7]/30 hover:text-white active:scale-[0.98]",
 };
 
 export function Button({

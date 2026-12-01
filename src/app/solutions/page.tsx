@@ -54,13 +54,13 @@ export default function SolutionsPage() {
       <section className="relative isolate overflow-hidden bg-transparent py-16 sm:py-22">
         <Container>
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006466]/60 bg-[#006466]/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#5eead4] backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0284c7]/60 bg-[#0284c7]/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#38bdf8] backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5" />
               Business Solutions
             </span>
             <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
               Practical solutions engineered for{" "}
-              <span className="bg-gradient-to-r from-[#5eead4] via-[#2dd4bf] to-[#d8b4fe] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#38bdf8] via-[#22d3ee] to-[#4ade80] bg-clip-text text-transparent">
                 modern operations.
               </span>
             </h1>
@@ -96,11 +96,11 @@ export default function SolutionsPage() {
               <Card tone="dark" className="flex h-full flex-col overflow-hidden rounded-3xl p-0">
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 z-20 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#006466] via-[#2dd4bf] to-[#c084fc] transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  className="absolute inset-x-0 top-0 z-20 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#0095ff] via-[#38bdf8] to-[#22c55e] transition-transform duration-500 ease-out group-hover:scale-x-100"
                 />
 
                 {/* Top Thumbnail */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#144552]/70 bg-[#131e30]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#12355b]/70 bg-[#061224]">
                   <Image
                     src={solution.image}
                     alt={solution.title}
@@ -108,17 +108,17 @@ export default function SolutionsPage() {
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="absolute bottom-3.5 left-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2dd4bf]/40 bg-[#132033]/95 text-[#5eead4] shadow-md shadow-black/40 backdrop-blur-sm transition-all duration-300 group-hover:-rotate-3 group-hover:scale-110 group-hover:border-[#006466] group-hover:bg-gradient-to-br group-hover:from-[#006466] group-hover:to-[#4d194d] group-hover:text-white">
+                  <div className="absolute bottom-3.5 left-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#4ade80]/40 bg-[#132033]/95 text-[#38bdf8] shadow-md shadow-black/40 backdrop-blur-sm transition-all duration-300 group-hover:-rotate-3 group-hover:scale-110 group-hover:border-[#0284c7] group-hover:bg-gradient-to-br group-hover:from-[#0284c7] group-hover:to-[#16a34a] group-hover:text-white">
                     <SolutionIcon slug={solution.slug} className="h-6 w-6" />
                   </div>
                 </div>
 
                 {/* Body */}
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <h2 className="text-xl font-bold text-white transition-colors group-hover:text-[#5eead4]">
+                  <h2 className="text-xl font-bold text-white transition-colors group-hover:text-[#38bdf8]">
                     {solution.title}
                   </h2>
-                  <p className="mt-1 text-xs font-semibold text-[#5eead4]">
+                  <p className="mt-1 text-xs font-semibold text-[#38bdf8]">
                     {solution.tagline}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-300">
@@ -126,10 +126,10 @@ export default function SolutionsPage() {
                   </p>
 
                   {/* 3 Mini KPIs */}
-                  <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-2xl border border-[#144552]/70 bg-[#121c2d]/80 p-3">
+                  <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-2xl border border-[#12355b]/70 bg-[#121c2d]/80 p-3">
                     {solution.metrics.map((m) => (
                       <div key={m.label} className="text-center">
-                        <p className="bg-gradient-to-r from-[#5eead4] to-[#d8b4fe] bg-clip-text text-base font-extrabold text-transparent tabular-nums sm:text-lg">
+                        <p className="bg-gradient-to-r from-[#38bdf8] to-[#4ade80] bg-clip-text text-base font-extrabold text-transparent tabular-nums sm:text-lg">
                           {m.value}
                         </p>
                         <p className="mt-0.5 text-[10px] font-medium leading-tight text-slate-400 sm:text-[11px]">
@@ -139,27 +139,27 @@ export default function SolutionsPage() {
                     ))}
                   </div>
 
-                  <ul className="mt-5 flex-1 space-y-2 border-t border-[#144552]/60 pt-4">
+                  <ul className="mt-5 flex-1 space-y-2 border-t border-[#12355b]/60 pt-4">
                     {solution.benefits.slice(0, 3).map((benefit) => (
                       <li
                         key={benefit}
                         className="flex items-start gap-2 text-xs font-medium text-slate-200 sm:text-sm"
                       >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2dd4bf]" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4ade80]" />
                         <span>{benefit}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#144552]/60 pt-4">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#12355b]/60 pt-4">
                     <Link
                       href={`/solutions/${solution.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5eead4] transition-colors hover:text-white"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38bdf8] transition-colors hover:text-white"
                     >
                       Explore {solution.title}
                       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#144552] bg-[#1b3a4b] text-[#5eead4] transition-all duration-300 group-hover:border-[#006466] group-hover:bg-[#006466] group-hover:text-white">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#12355b] bg-[#0d2542] text-[#38bdf8] transition-all duration-300 group-hover:border-[#0284c7] group-hover:bg-[#0284c7] group-hover:text-white">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -182,7 +182,7 @@ export default function SolutionsPage() {
           {pillars.map((pillar, idx) => (
             <Reveal key={pillar.title} delay={idx * 80} className="h-full">
               <Card tone="dark" className="flex h-full flex-col rounded-3xl p-7 text-left">
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#006466]/50 bg-[#1b3a4b] text-[#5eead4] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#006466] group-hover:text-white">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#0284c7]/50 bg-[#0d2542] text-[#38bdf8] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0284c7] group-hover:text-white">
                   <pillar.icon className="h-5 w-5" />
                 </div>
                 <h3 className="text-lg font-bold text-white">{pillar.title}</h3>
@@ -195,7 +195,7 @@ export default function SolutionsPage() {
         </div>
 
         <Reveal delay={180}>
-          <div className="relative isolate mt-12 overflow-hidden rounded-3xl border border-[#006466]/50 bg-[#212f45] p-8 shadow-2xl shadow-black/35 sm:p-12">
+          <div className="relative isolate mt-12 overflow-hidden rounded-3xl border border-[#0284c7]/50 bg-[#091a30] p-8 shadow-2xl shadow-black/35 sm:p-12">
             <Image
               src="/home/cta-banner-ai.svg"
               alt=""

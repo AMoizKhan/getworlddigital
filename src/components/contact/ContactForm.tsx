@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { Button, ServiceSelect, useToast } from "@/components/ui";
 
 type FieldErrors = {
@@ -24,6 +24,7 @@ export function ContactForm() {
   const [service, setService] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -66,10 +67,11 @@ export function ContactForm() {
     }
 
     setErrors({});
+    setSubmitError(null);
     setSubmitting(true);
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -94,12 +96,15 @@ export function ContactForm() {
         if (data.fieldErrors) {
           setErrors(data.fieldErrors);
           const firstFieldErr = Object.values(data.fieldErrors)[0];
+          setSubmitError(
+            firstFieldErr ?? data.error ?? "Please fix the highlighted fields."
+          );
           toast.warning("Validation Error", firstFieldErr ?? data.error);
         } else {
-          toast.error(
-            "Submission Failed",
-            data.error ?? "Something went wrong. Please try again."
-          );
+          const errMsg =
+            data.error ?? "Something went wrong. Please try again.";
+          setSubmitError(errMsg);
+          toast.error("Submission Failed", errMsg);
         }
         return;
       }
@@ -111,10 +116,10 @@ export function ContactForm() {
           "Thank you for reaching out. We'll respond within one business day."
       );
     } catch {
-      toast.error(
-        "Network Error",
-        "Unable to send your message right now. Please try again or email info@getworlddigital.com."
-      );
+      const networkErr =
+        "Unable to send your message right now. Please try again or email info@getworlddigital.com.";
+      setSubmitError(networkErr);
+      toast.error("Network Error", networkErr);
     } finally {
       setSubmitting(false);
     }
@@ -128,20 +133,21 @@ export function ContactForm() {
     setService("");
     setMessage("");
     setErrors({});
+    setSubmitError(null);
     setSubmitted(false);
   };
 
   if (submitted) {
     return (
-      <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-[#006466]/50 bg-[#0f1826]/80 px-6 py-12 text-center">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#006466] to-[#4d194d] text-white shadow-lg shadow-[#006466]/35">
+      <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-[#0284c7]/50 bg-[#0f1826]/80 px-6 py-12 text-center">
+        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#0284c7] to-[#16a34a] text-white shadow-lg shadow-[#0284c7]/35">
           <CheckCircle2 className="h-7 w-7" />
         </div>
         <h3 className="text-xl font-bold text-white">Inquiry Received!</h3>
         <p className="mt-2 max-w-md text-sm text-slate-300">
-          Thank you, <span className="font-semibold text-[#5eead4]">{name}</span>
+          Thank you, <span className="font-semibold text-[#38bdf8]">{name}</span>
           . Our team will review your project brief and follow up at{" "}
-          <span className="font-semibold text-[#5eead4]">{email}</span> within
+          <span className="font-semibold text-[#38bdf8]">{email}</span> within
           one business day.
         </p>
         <div className="mt-6">
@@ -157,11 +163,21 @@ export function ContactForm() {
     `w-full rounded-xl border bg-[#0f1826]/80 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 outline-none transition-all duration-200 ${
       hasError
         ? "border-rose-400 focus:border-rose-400 focus:ring-4 focus:ring-rose-500/15"
-        : "border-[#144552] focus:border-[#2dd4bf] focus:bg-[#0f1826] focus:ring-4 focus:ring-[#006466]/30"
+        : "border-[#12355b] focus:border-[#4ade80] focus:bg-[#0f1826] focus:ring-4 focus:ring-[#0284c7]/30"
     }`;
 
   return (
     <form className="mt-6 space-y-5" onSubmit={handleSubmit} noValidate>
+      {submitError ? (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <span>{submitError}</span>
+        </div>
+      ) : null}
+
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm">
           <span className="mb-1.5 block font-semibold text-slate-100">

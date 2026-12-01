@@ -45,10 +45,10 @@ export function WhyChooseUs() {
           {usps.map((usp, idx) => (
             <Reveal key={usp.title} delay={idx * 75}>
               <Card tone="dark" className="flex h-full flex-col p-6">
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-[#006466]/55 bg-[#006466]/25 text-[#5eead4] transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-[#006466] group-hover:to-[#4d194d] group-hover:text-white group-hover:shadow-md group-hover:shadow-[#006466]/30">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-[#0284c7]/55 bg-[#0284c7]/25 text-[#38bdf8] transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-[#0284c7] group-hover:to-[#16a34a] group-hover:text-white group-hover:shadow-md group-hover:shadow-[#0284c7]/30">
                   <usp.icon className="h-5 w-5" />
                 </div>
-                <h3 className="text-base font-bold text-white transition-colors group-hover:text-[#5eead4]">
+                <h3 className="text-base font-bold text-white transition-colors group-hover:text-[#38bdf8]">
                   {usp.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
@@ -61,7 +61,7 @@ export function WhyChooseUs() {
 
         {/* Visual column */}
         <Reveal delay={160} className="lg:col-span-5">
-          <div className="group relative overflow-hidden rounded-3xl border border-[#144552]/80 bg-[#1a263b]/80 p-3 shadow-2xl shadow-black/35 backdrop-blur-md transition-all duration-500 hover:border-[#006466]">
+          <div className="group relative overflow-hidden rounded-3xl border border-[#12355b]/80 bg-[#081629]/80 p-3 shadow-2xl shadow-black/35 backdrop-blur-md transition-all duration-500 hover:border-[#0284c7]">
             <div className="overflow-hidden rounded-2xl bg-white/95">
               <Image
                 src="/home/why-choose-us.svg"

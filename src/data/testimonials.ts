@@ -33,7 +33,7 @@ export const testimonials: Testimonial[] = [
     avatar: "/testimonials/client-2.webp",
     quote:
       "From interactive prototype to iOS and Android launch, their team moved with clarity and precision. Our users love how clean and intuitive the mobile app feels.",
-    rating: 5,
+    rating: 4.5,
   },
   {
     id: "t3",
@@ -53,7 +53,7 @@ export const testimonials: Testimonial[] = [
     avatar: "/testimonials/client-4.webp",
     quote:
       "Our real-time operations CRM dashboard used to be fragmented across four tools. GetWorldDigital unified everything into one fast, reliable command center.",
-    rating: 5,
+    rating: 4,
   },
   {
     id: "t5",
@@ -63,7 +63,7 @@ export const testimonials: Testimonial[] = [
     avatar: "/testimonials/client-5.webp",
     quote:
       "Clean code, weekly demos, and zero surprises. Partnering with their senior engineers helped us launch our new event ticketing platform weeks ahead of schedule.",
-    rating: 5,
+    rating: 4.5,
   },
   {
     id: "t6",
@@ -83,7 +83,7 @@ export const testimonials: Testimonial[] = [
     avatar: "/testimonials/client-7.webp",
     quote:
       "The custom vendor and invoice management portal they engineered saved our finance team dozens of hours every single week. Truly a dependable long-term partner.",
-    rating: 5,
+    rating: 4.5,
   },
   {
     id: "t8",
@@ -93,7 +93,7 @@ export const testimonials: Testimonial[] = [
     avatar: "/testimonials/client-8.webp",
     quote:
       "Rarely do you find an agency equally strong in strategy, visual craft, and full-stack delivery. Every milestone was transparent and focused on real ROI.",
-    rating: 5,
+    rating: 4,
   },
 ];
 

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { services } from "@/data/services";
+import { sendLeadNotificationEmails } from "@/lib/email/sendLeadEmail";
 import { saveLead } from "@/lib/leads/saveLead";
 
 type ContactPayload = {
@@ -71,12 +72,26 @@ export async function POST(request: Request) {
       source: isQuickBanner ? "home-banner" : "contact-page",
     });
 
+    const emailResult = await sendLeadNotificationEmails({
+      leadId: saved.leadId,
+      timestamp: saved.timestamp,
+      name,
+      email,
+      phone,
+      company,
+      service: serviceLabel,
+      message:
+        message || "Quick consultation request submitted from the home banner.",
+      source: isQuickBanner ? "home-banner" : "contact-page",
+    });
+
     return NextResponse.json(
       {
         ok: true,
         leadId: saved.leadId,
         savedToExcel: saved.savedToExcel,
         savedToGoogleSheets: saved.savedToGoogleSheets,
+        emailSent: emailResult.adminEmailSent,
         message:
           "Your inquiry has been received and saved. Our team will respond within one business day.",
       },

@@ -29,19 +29,19 @@ export default function ContactPage() {
       <section className="relative isolate overflow-hidden bg-transparent py-16 sm:py-20">
         <Container>
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006466]/60 bg-[#006466]/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#5eead4] backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0284c7]/60 bg-[#0284c7]/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#38bdf8] backdrop-blur-sm">
               <MessageSquare className="h-3.5 w-3.5" />
               Get In Touch
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#144552] bg-[#1a263b]/80 px-3.5 py-1.5 text-[11px] font-semibold text-slate-200">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#2dd4bf]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#12355b] bg-[#081629]/80 px-3.5 py-1.5 text-[11px] font-semibold text-slate-200">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#4ade80]" />
               Avg. Response Under 2 Hours
             </span>
           </div>
 
           <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             Let&apos;s build &amp; automate your{" "}
-            <span className="bg-gradient-to-r from-[#5eead4] via-[#2dd4bf] to-[#d8b4fe] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#38bdf8] via-[#22d3ee] to-[#4ade80] bg-clip-text text-transparent">
               next AI project.
             </span>
           </h1>
@@ -66,12 +66,12 @@ export default function ContactPage() {
             <Reveal delay={0}>
               <a href="mailto:info@getworlddigital.com" className="block">
                 <Card tone="dark" className="flex items-start gap-4 rounded-2xl p-5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#006466]/55 bg-[#006466]/25 text-[#5eead4] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#006466] group-hover:text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0284c7]/55 bg-[#0284c7]/25 text-[#38bdf8] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0284c7] group-hover:text-white">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-white">Email</p>
-                    <p className="mt-0.5 break-all text-sm font-semibold text-[#5eead4]">
+                    <p className="mt-0.5 break-all text-sm font-semibold text-[#38bdf8]">
                       info@getworlddigital.com
                     </p>
                     <p className="mt-0.5 text-xs text-slate-400">
@@ -85,12 +85,12 @@ export default function ContactPage() {
             <Reveal delay={70}>
               <a href="tel:+17136599748" className="block">
                 <Card tone="dark" className="flex items-start gap-4 rounded-2xl p-5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#006466]/55 bg-[#006466]/25 text-[#5eead4] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#006466] group-hover:text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0284c7]/55 bg-[#0284c7]/25 text-[#38bdf8] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0284c7] group-hover:text-white">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
                     <p className="text-sm font-bold text-white">Phone</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#5eead4]">
+                    <p className="mt-0.5 text-sm font-semibold text-[#38bdf8]">
                       +1 713 659 9748
                     </p>
                     <p className="mt-0.5 text-xs text-slate-400">
@@ -109,7 +109,7 @@ export default function ContactPage() {
                 className="block"
               >
                 <Card tone="dark" className="flex items-start gap-4 rounded-2xl p-5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#4d194d]/70 bg-[#4d194d]/35 text-[#e9d5ff] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#4d194d] group-hover:text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#16a34a]/70 bg-[#16a34a]/35 text-[#86efac] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#16a34a] group-hover:text-white">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -117,7 +117,7 @@ export default function ContactPage() {
                     <p className="mt-0.5 text-sm font-medium text-slate-300">
                       Get World Digital
                     </p>
-                    <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#5eead4]">
+                    <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#38bdf8]">
                       Open in Google Maps
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
@@ -130,10 +130,10 @@ export default function ContactPage() {
               <Card
                 tone="dark"
                 interactive={false}
-                className="rounded-2xl border-[#006466]/45 bg-gradient-to-br from-[#1a263b]/90 via-[#212f45]/85 to-[#312244]/85 p-6"
+                className="rounded-2xl border-[#0284c7]/45 bg-gradient-to-br from-[#081629]/90 via-[#091a30]/85 to-[#0c2b35]/85 p-6"
               >
                 <div className="flex items-center gap-2.5 text-sm font-bold text-white">
-                  <Clock className="h-4 w-4 text-[#2dd4bf]" />
+                  <Clock className="h-4 w-4 text-[#4ade80]" />
                   Fast Discovery Turnaround
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-slate-300">
@@ -141,7 +141,7 @@ export default function ContactPage() {
                   strategist so you receive actionable next steps—not an
                   automated script.
                 </p>
-                <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3 text-xs font-semibold text-[#5eead4]">
+                <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3 text-xs font-semibold text-[#38bdf8]">
                   <ShieldCheck className="h-4 w-4" />
                   100% Confidential · NDA Available
                 </div>
@@ -154,7 +154,7 @@ export default function ContactPage() {
             <Card
               tone="dark"
               interactive={false}
-              className="rounded-3xl border-[#006466]/45 bg-[#152033]/90 p-7 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-8"
+              className="rounded-3xl border-[#0284c7]/45 bg-[#152033]/90 p-7 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-8"
             >
               <h2 className="text-xl font-bold text-white">
                 Send a Project Inquiry
@@ -170,10 +170,10 @@ export default function ContactPage() {
 
         {/* Integrated Interactive Google Map */}
         <Reveal delay={140}>
-          <div className="mt-10 overflow-hidden rounded-3xl border border-[#144552]/80 bg-[#1a263b]/85 shadow-2xl shadow-black/35 backdrop-blur-md">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#144552]/70 px-6 py-4">
+          <div className="mt-10 overflow-hidden rounded-3xl border border-[#12355b]/80 bg-[#081629]/85 shadow-2xl shadow-black/35 backdrop-blur-md">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#12355b]/70 px-6 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#006466]/55 bg-[#006466]/25 text-[#5eead4]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#0284c7]/55 bg-[#0284c7]/25 text-[#38bdf8]">
                   <MapPin className="h-4 w-4" />
                 </span>
                 <div>
@@ -190,7 +190,7 @@ export default function ContactPage() {
                 href={GOOGLE_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#006466]/55 bg-[#006466]/20 px-4 py-2 text-xs font-semibold text-[#5eead4] transition-colors hover:bg-[#006466] hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#0284c7]/55 bg-[#0284c7]/20 px-4 py-2 text-xs font-semibold text-[#38bdf8] transition-colors hover:bg-[#0284c7] hover:text-white"
               >
                 Open Full Map
                 <ArrowUpRight className="h-3.5 w-3.5" />

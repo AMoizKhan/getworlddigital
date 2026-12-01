@@ -28,11 +28,11 @@ export function AccordionList({
             className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
               isDark
                 ? isOpen
-                  ? "border-[#006466] bg-[#272640]/90 shadow-lg shadow-[#006466]/20"
-                  : "border-[#144552]/80 bg-[#212f45]/75 hover:border-[#006466]/60"
+                  ? "border-[#0284c7] bg-[#0d2340]/90 shadow-lg shadow-[#0284c7]/20"
+                  : "border-[#12355b]/80 bg-[#091a30]/75 hover:border-[#0284c7]/60"
                 : isOpen
-                  ? "border-[#006466]/45 bg-white shadow-lg shadow-[#006466]/[0.08]"
-                  : "border-[#144552]/15 bg-white shadow-xs hover:border-[#006466]/30"
+                  ? "border-[#0284c7]/45 bg-white shadow-lg shadow-[#0284c7]/[0.08]"
+                  : "border-[#12355b]/15 bg-white shadow-xs hover:border-[#0284c7]/30"
             }`}
           >
             <button
@@ -43,15 +43,15 @@ export function AccordionList({
             >
               <span
                 className={`flex items-center gap-3 text-base font-semibold ${
-                  isDark ? "text-white" : "text-[#212f45]"
+                  isDark ? "text-white" : "text-[#091a30]"
                 }`}
               >
                 <HelpCircle
                   className={`h-5 w-5 shrink-0 transition-colors duration-200 ${
                     isOpen
                       ? isDark
-                        ? "text-[#2dd4bf]"
-                        : "text-[#006466]"
+                        ? "text-[#4ade80]"
+                        : "text-[#0284c7]"
                       : "text-slate-400"
                   }`}
                 />
@@ -60,10 +60,10 @@ export function AccordionList({
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
                   isOpen
-                    ? "rotate-180 bg-[#006466] text-white"
+                    ? "rotate-180 bg-[#0284c7] text-white"
                     : isDark
-                      ? "bg-[#1b3a4b] text-[#5eead4]"
-                      : "bg-[#e6f3f3] text-[#006466]"
+                      ? "bg-[#0d2542] text-[#38bdf8]"
+                      : "bg-[#e6f3f3] text-[#0284c7]"
                 }`}
               >
                 <ChevronDown className="h-4 w-4" />
@@ -81,7 +81,7 @@ export function AccordionList({
                 <div
                   className={`border-t px-6 pb-5 pt-4 pl-14 text-sm leading-relaxed ${
                     isDark
-                      ? "border-[#144552]/60 text-slate-300"
+                      ? "border-[#12355b]/60 text-slate-300"
                       : "border-slate-100 text-slate-600"
                   }`}
                 >

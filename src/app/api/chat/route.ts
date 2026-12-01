@@ -15,6 +15,7 @@ import {
   resolveWritableLeadsDir,
 } from "@/lib/leads/chatbotLeadsTxt";
 import { saveLead } from "@/lib/leads/saveLead";
+import { sendLeadNotificationEmails } from "@/lib/email/sendLeadEmail";
 
 function getGeminiApiKey(): string | undefined {
   return (
@@ -238,6 +239,17 @@ export async function POST(request: Request) {
         initialBotGreeting: welcomeReply,
       });
 
+      const emailResult = await sendLeadNotificationEmails({
+        leadId: saved.leadId,
+        timestamp: saved.timestamp,
+        name,
+        email,
+        phone,
+        service: serviceLabel,
+        message: `New visitor started an AI Chatbot conversation regarding ${serviceLabel}.`,
+        source: "ai-chatbot",
+      });
+
       return NextResponse.json({
         ok: true,
         mode: "register",
@@ -247,6 +259,7 @@ export async function POST(request: Request) {
         storageMode: txtResult.storageMode,
         savedToExcel: saved.savedToExcel,
         savedToGoogleSheets: saved.savedToGoogleSheets,
+        emailSent: emailResult.adminEmailSent,
         visitor: {
           name,
           email,

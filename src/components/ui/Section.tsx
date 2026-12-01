@@ -44,14 +44,14 @@ export function Section({
           }`}
         >
           {eyebrow ? (
-            <span className="inline-flex items-center rounded-full border border-[#006466]/60 bg-[#006466]/20 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5eead4] backdrop-blur-sm">
+            <span className="inline-flex items-center rounded-full border border-[#0284c7]/60 bg-[#0284c7]/20 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#38bdf8] backdrop-blur-sm">
               {eyebrow}
             </span>
           ) : null}
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             {title}{" "}
             {highlight ? (
-              <span className="bg-gradient-to-r from-[#5eead4] via-[#2dd4bf] to-[#d8b4fe] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#38bdf8] via-[#22d3ee] to-[#4ade80] bg-clip-text text-transparent">
                 {highlight}
               </span>
             ) : null}

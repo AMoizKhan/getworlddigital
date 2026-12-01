@@ -11,8 +11,8 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_1.08fr] lg:gap-6">
           {/* Copy */}
           <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#006466]/65 bg-[#006466]/25 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#5eead4] backdrop-blur-sm sm:text-xs">
-              <Sparkles className="h-3.5 w-3.5 text-[#2dd4bf]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#0284c7]/65 bg-[#0284c7]/25 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#38bdf8] backdrop-blur-sm sm:text-xs">
+              <Sparkles className="h-3.5 w-3.5 text-[#4ade80]" />
               Innovate · Automate · Grow
             </span>
 
@@ -30,7 +30,7 @@ export function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href="/services"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#006466] via-[#0b525b] to-[#4d194d] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#006466]/35 ring-1 ring-white/15 transition hover:from-[#065a60] hover:to-[#3e1f47]"
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0284c7] via-[#0d9488] to-[#16a34a] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0284c7]/35 ring-1 ring-white/15 transition hover:from-[#0369a1] hover:to-[#15803d]"
               >
                 Explore Our Services
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -38,9 +38,9 @@ export function Hero() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 rounded-full border border-[#144552] bg-[#1a263b]/80 py-2 pl-2 pr-6 text-sm font-semibold text-white backdrop-blur-md transition hover:border-[#2dd4bf]/60 hover:bg-[#272640]"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[#12355b] bg-[#081629]/80 py-2 pl-2 pr-6 text-sm font-semibold text-white backdrop-blur-md transition hover:border-[#4ade80]/60 hover:bg-[#0d2340]"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#006466] bg-[#006466]/35 text-[#5eead4]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#0284c7] bg-[#0284c7]/35 text-[#38bdf8]">
                   <Play className="h-3.5 w-3.5 fill-current" />
                 </span>
                 Talk to Our Team
@@ -52,7 +52,7 @@ export function Hero() {
           <div className="relative">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 -z-10 rounded-full bg-gradient-to-tr from-[#006466]/35 via-[#272640]/15 to-[#4d194d]/40 blur-3xl"
+              className="pointer-events-none absolute -inset-4 -z-10 rounded-full bg-gradient-to-tr from-[#0284c7]/35 via-[#0d2340]/15 to-[#16a34a]/40 blur-3xl"
             />
             <Image
               src="/home/hero-ai-dashboard.png"

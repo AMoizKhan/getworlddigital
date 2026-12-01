@@ -106,7 +106,7 @@ function TechMarqueeRow({
             key={`${tech.slug}-${idx}`}
             className="w-40 shrink-0 pr-5 sm:w-44"
           >
-            <div className="group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#144552]/70 bg-[#162336]/55 px-4 py-5 shadow-lg shadow-black/20 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#2dd4bf]/65 hover:bg-[#1e2f49]/75 hover:shadow-xl hover:shadow-[#006466]/25">
+            <div className="group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#12355b]/70 bg-[#162336]/55 px-4 py-5 shadow-lg shadow-black/20 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#4ade80]/65 hover:bg-[#1e2f49]/75 hover:shadow-xl hover:shadow-[#0284c7]/25">
               <div className="relative flex h-14 w-14 items-center justify-center bg-transparent">
                 <Image
                   src={tech.image}
@@ -118,7 +118,7 @@ function TechMarqueeRow({
                   }`}
                 />
               </div>
-              <p className="mt-3 text-sm font-bold text-white transition-colors duration-200 group-hover:text-[#5eead4]">
+              <p className="mt-3 text-sm font-bold text-white transition-colors duration-200 group-hover:text-[#38bdf8]">
                 {tech.name}
               </p>
               <p className="mt-0.5 text-[11px] font-medium text-slate-400">
@@ -126,7 +126,7 @@ function TechMarqueeRow({
               </p>
               <span
                 aria-hidden="true"
-                className="absolute inset-x-6 bottom-0 h-[2.5px] origin-center scale-x-0 rounded-full bg-gradient-to-r from-[#006466] via-[#2dd4bf] to-[#4d194d] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                className="absolute inset-x-6 bottom-0 h-[2.5px] origin-center scale-x-0 rounded-full bg-gradient-to-r from-[#0284c7] via-[#4ade80] to-[#16a34a] transition-transform duration-300 ease-out group-hover:scale-x-100"
               />
             </div>
           </div>
@@ -176,8 +176,8 @@ export function Expertise() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 active:scale-[0.97] ${
                   isActive
-                    ? "bg-gradient-to-r from-[#006466] via-[#0b525b] to-[#4d194d] text-white shadow-md shadow-[#006466]/35 ring-1 ring-white/20"
-                    : "border border-[#144552] bg-[#162336]/65 text-slate-200 backdrop-blur-sm hover:border-[#2dd4bf]/60 hover:text-[#5eead4]"
+                    ? "bg-gradient-to-r from-[#0284c7] via-[#0d9488] to-[#16a34a] text-white shadow-md shadow-[#0284c7]/35 ring-1 ring-white/20"
+                    : "border border-[#12355b] bg-[#162336]/65 text-slate-200 backdrop-blur-sm hover:border-[#4ade80]/60 hover:text-[#38bdf8]"
                 }`}
               >
                 <Icon className="h-4 w-4" />

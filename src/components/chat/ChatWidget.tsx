@@ -442,10 +442,10 @@ export function ChatWidget() {
         <section
           role="dialog"
           aria-label="Get World Digital AI Chatbot"
-          className="fixed right-3 bottom-4 z-50 flex h-[min(620px,calc(100dvh-2rem))] w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-3xl border border-[#006466]/45 bg-white shadow-2xl shadow-black/45 transition-all duration-200 sm:right-6 sm:bottom-6 sm:w-[400px]"
+          className="fixed right-3 bottom-4 z-50 flex h-[min(620px,calc(100dvh-2rem))] w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-3xl border border-[#0284c7]/45 bg-white shadow-2xl shadow-black/45 transition-all duration-200 sm:right-6 sm:bottom-6 sm:w-[400px]"
         >
           {/* Header */}
-          <div className="relative bg-gradient-to-r from-[#006466] via-[#212f45] to-[#4d194d] px-4 py-3.5 text-white">
+          <div className="relative bg-gradient-to-r from-[#0284c7] via-[#091a30] to-[#16a34a] px-4 py-3.5 text-white">
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="relative h-10 w-10 shrink-0 rounded-full bg-white p-0.5 shadow-md ring-2 ring-white/30">
@@ -458,7 +458,7 @@ export function ChatWidget() {
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-[#212f45] bg-[#2dd4bf]"
+                    className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-[#091a30] bg-[#4ade80]"
                   />
                 </div>
                 <div className="min-w-0">
@@ -466,7 +466,7 @@ export function ChatWidget() {
                     Get World Digital AI
                   </h2>
                   <p className="flex items-center gap-1.5 text-[11px] text-teal-100/90">
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#2dd4bf]" />
+                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
                     Online · Support Assistant
                   </p>
                 </div>
@@ -505,7 +505,7 @@ export function ChatWidget() {
                 </button>
               </div>
             </div>
-            <div className="absolute right-0 bottom-0 left-0 h-[3px] bg-gradient-to-r from-[#2dd4bf] via-[#006466] to-[#c084fc]" />
+            <div className="absolute right-0 bottom-0 left-0 h-[3px] bg-gradient-to-r from-[#4ade80] via-[#0284c7] to-[#22c55e]" />
           </div>
 
           {/* Body: First-Time Visitor Onboarding OR Live AI Chat */}
@@ -513,7 +513,7 @@ export function ChatWidget() {
             <div className="flex flex-1 flex-col overflow-y-auto bg-[#f4f8f9] p-4">
               {/* Friendly Welcome Message */}
               <div className="mb-4 flex items-start gap-2.5">
-                <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-[#006466]/30 bg-white shadow-2xs">
+                <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-[#0284c7]/30 bg-white shadow-2xs">
                   <Image
                     src="/brand/chatbot-avatar.png"
                     alt="AI Assistant"
@@ -522,8 +522,8 @@ export function ChatWidget() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#212f45] shadow-xs">
-                  <p className="font-semibold text-[#212f45]">
+                <div className="rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#091a30] shadow-xs">
+                  <p className="font-semibold text-[#091a30]">
                     Hi! How can I help you today?
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
@@ -537,15 +537,15 @@ export function ChatWidget() {
               <form
                 onSubmit={handleRegisterSubmit}
                 noValidate
-                className="flex flex-1 flex-col rounded-2xl border border-[#144552]/15 bg-white p-4 shadow-sm"
+                className="flex flex-1 flex-col rounded-2xl border border-[#12355b]/15 bg-white p-4 shadow-sm"
               >
                 <div className="space-y-3">
                   <div>
                     <label
                       htmlFor="gwd-chat-name"
-                      className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#212f45]"
+                      className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#091a30]"
                     >
-                      <User className="h-3.5 w-3.5 text-[#006466]" />
+                      <User className="h-3.5 w-3.5 text-[#0284c7]" />
                       Full Name <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -562,10 +562,10 @@ export function ChatWidget() {
                         setFormErrors((prev) => ({ ...prev, name: "" }));
                       }}
                       placeholder="John Smith"
-                      className={`w-full rounded-xl border bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#212f45] outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                      className={`w-full rounded-xl border bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#091a30] outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                         formErrors.name
                           ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10"
-                          : "border-slate-200 focus:border-[#006466] focus:ring-[#006466]/12"
+                          : "border-slate-200 focus:border-[#0284c7] focus:ring-[#0284c7]/12"
                       }`}
                     />
                     {formErrors.name ? (
@@ -578,9 +578,9 @@ export function ChatWidget() {
                   <div>
                     <label
                       htmlFor="gwd-chat-email"
-                      className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#212f45]"
+                      className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#091a30]"
                     >
-                      <Mail className="h-3.5 w-3.5 text-[#006466]" />
+                      <Mail className="h-3.5 w-3.5 text-[#0284c7]" />
                       Email Address <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -596,10 +596,10 @@ export function ChatWidget() {
                         setFormErrors((prev) => ({ ...prev, email: "" }));
                       }}
                       placeholder="john@company.com"
-                      className={`w-full rounded-xl border bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#212f45] outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                      className={`w-full rounded-xl border bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#091a30] outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                         formErrors.email
                           ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10"
-                          : "border-slate-200 focus:border-[#006466] focus:ring-[#006466]/12"
+                          : "border-slate-200 focus:border-[#0284c7] focus:ring-[#0284c7]/12"
                       }`}
                     />
                     {formErrors.email ? (
@@ -612,9 +612,9 @@ export function ChatWidget() {
                   <div>
                     <label
                       htmlFor="gwd-chat-phone"
-                      className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#212f45]"
+                      className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#091a30]"
                     >
-                      <Phone className="h-3.5 w-3.5 text-[#006466]" />
+                      <Phone className="h-3.5 w-3.5 text-[#0284c7]" />
                       Phone Number <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -630,10 +630,10 @@ export function ChatWidget() {
                         setFormErrors((prev) => ({ ...prev, phone: "" }));
                       }}
                       placeholder="+1 713 555 0199"
-                      className={`w-full rounded-xl border bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#212f45] outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                      className={`w-full rounded-xl border bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#091a30] outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                         formErrors.phone
                           ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/10"
-                          : "border-slate-200 focus:border-[#006466] focus:ring-[#006466]/12"
+                          : "border-slate-200 focus:border-[#0284c7] focus:ring-[#0284c7]/12"
                       }`}
                     />
                     {formErrors.phone ? (
@@ -646,7 +646,7 @@ export function ChatWidget() {
                   <div>
                     <label
                       htmlFor="gwd-chat-service"
-                      className="mb-1 block text-xs font-semibold text-[#212f45]"
+                      className="mb-1 block text-xs font-semibold text-[#091a30]"
                     >
                       Service Interested In{" "}
                       <span className="text-rose-500">*</span>
@@ -673,7 +673,7 @@ export function ChatWidget() {
                 <button
                   type="submit"
                   disabled={registering}
-                  className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#006466] via-[#0b525b] to-[#4d194d] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#006466]/25 transition hover:from-[#065a60] hover:to-[#3e1f47] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284c7] via-[#0d9488] to-[#16a34a] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#0284c7]/25 transition hover:from-[#0369a1] hover:to-[#15803d] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <span>{registering ? "Starting Chat..." : "Start Chatting"}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -688,18 +688,18 @@ export function ChatWidget() {
             <>
               {/* Verified Session Strip */}
               {visitor ? (
-                <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 bg-[#e6f3f3]/80 px-4 py-2 text-[11.5px] text-[#212f45]">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 bg-[#e6f3f3]/80 px-4 py-2 text-[11.5px] text-[#091a30]">
                   <span className="flex min-w-0 items-center gap-1.5 truncate font-medium">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#006466]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0284c7]" />
                     <span className="truncate">
                       {visitor.name} ·{" "}
-                      <span className="text-[#006466]">{visitor.service}</span>
+                      <span className="text-[#0284c7]">{visitor.service}</span>
                     </span>
                   </span>
                   <Link
                     href="/contact"
                     onClick={handleMinimize}
-                    className="shrink-0 font-semibold text-[#4d194d] transition hover:underline"
+                    className="shrink-0 font-semibold text-[#16a34a] transition hover:underline"
                   >
                     Hire Us →
                   </Link>
@@ -723,7 +723,7 @@ export function ChatWidget() {
                         }`}
                       >
                         {!isUser ? (
-                          <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#006466]/30 bg-white shadow-2xs">
+                          <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#0284c7]/30 bg-white shadow-2xs">
                             <Image
                               src="/brand/chatbot-avatar.png"
                               alt="AI Assistant"
@@ -737,8 +737,8 @@ export function ChatWidget() {
                         <div
                           className={`rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed ${
                             isUser
-                              ? "rounded-br-sm bg-gradient-to-r from-[#006466] to-[#144552] text-white shadow-sm shadow-[#006466]/25"
-                              : "rounded-bl-sm border border-slate-200/80 bg-white text-[#212f45] shadow-xs"
+                              ? "rounded-br-sm bg-gradient-to-r from-[#0284c7] to-[#12355b] text-white shadow-sm shadow-[#0284c7]/25"
+                              : "rounded-bl-sm border border-slate-200/80 bg-white text-[#091a30] shadow-xs"
                           }`}
                         >
                           {renderFormattedText(msg.text)}
@@ -768,7 +768,7 @@ export function ChatWidget() {
                           key={prompt}
                           type="button"
                           onClick={() => void sendMessage(prompt)}
-                          className="cursor-pointer rounded-full border border-[#006466]/25 bg-white px-3 py-1.5 text-left text-xs font-medium text-[#212f45] transition hover:border-[#006466] hover:bg-[#e6f3f3] hover:text-[#006466]"
+                          className="cursor-pointer rounded-full border border-[#0284c7]/25 bg-white px-3 py-1.5 text-left text-xs font-medium text-[#091a30] transition hover:border-[#0284c7] hover:bg-[#e6f3f3] hover:text-[#0284c7]"
                         >
                           {prompt}
                         </button>
@@ -780,7 +780,7 @@ export function ChatWidget() {
                 {/* Typing Indicator */}
                 {sending ? (
                   <div className="flex items-end gap-2">
-                    <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#006466]/30 bg-white shadow-2xs">
+                    <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#0284c7]/30 bg-white shadow-2xs">
                       <Image
                         src="/brand/chatbot-avatar.png"
                         alt="AI Assistant typing"
@@ -793,9 +793,9 @@ export function ChatWidget() {
                       aria-label="Assistant is typing"
                       className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-slate-200/80 bg-white px-4 py-3 shadow-xs"
                     >
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-[#006466] [animation-delay:-0.3s]" />
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-[#4d194d] [animation-delay:-0.15s]" />
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-[#006466]" />
+                      <span className="h-2 w-2 animate-bounce rounded-full bg-[#0284c7] [animation-delay:-0.3s]" />
+                      <span className="h-2 w-2 animate-bounce rounded-full bg-[#16a34a] [animation-delay:-0.15s]" />
+                      <span className="h-2 w-2 animate-bounce rounded-full bg-[#0284c7]" />
                     </div>
                   </div>
                 ) : null}
@@ -818,13 +818,13 @@ export function ChatWidget() {
                     maxLength={2000}
                     placeholder="Type your message..."
                     aria-label="Type your message to Get World Digital AI Assistant"
-                    className="flex-1 rounded-xl border border-slate-200 bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#212f45] outline-none transition placeholder:text-slate-400 focus:border-[#006466] focus:bg-white focus:ring-4 focus:ring-[#006466]/12 disabled:opacity-60"
+                    className="flex-1 rounded-xl border border-slate-200 bg-[#f7fbfb] px-3.5 py-2.5 text-sm text-[#091a30] outline-none transition placeholder:text-slate-400 focus:border-[#0284c7] focus:bg-white focus:ring-4 focus:ring-[#0284c7]/12 disabled:opacity-60"
                   />
                   <button
                     type="submit"
                     disabled={sending || !input.trim()}
                     aria-label="Send message"
-                    className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-gradient-to-r from-[#006466] to-[#4d194d] text-white shadow-sm shadow-[#006466]/25 transition hover:from-[#065a60] hover:to-[#3e1f47] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-gradient-to-r from-[#0284c7] to-[#16a34a] text-white shadow-sm shadow-[#0284c7]/25 transition hover:from-[#0369a1] hover:to-[#15803d] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Send className="h-4 w-4" />
                   </button>
@@ -834,15 +834,15 @@ export function ChatWidget() {
                   <Link
                     href="/contact"
                     onClick={handleMinimize}
-                    className="font-medium text-[#006466] transition hover:underline"
+                    className="font-medium text-[#0284c7] transition hover:underline"
                   >
                     Book a Consultation
                   </Link>
                   <a
                     href="tel:+17136599748"
-                    className="inline-flex items-center gap-1 font-medium text-slate-500 transition hover:text-[#006466]"
+                    className="inline-flex items-center gap-1 font-medium text-slate-500 transition hover:text-[#0284c7]"
                   >
-                    <Phone className="h-3 w-3 text-[#006466]" />
+                    <Phone className="h-3 w-3 text-[#0284c7]" />
                     +1 713 659 9748
                   </a>
                 </div>
@@ -856,7 +856,7 @@ export function ChatWidget() {
           MINIMIZED CHAT BAR (Reopen / Close)
       ============================================================ */}
       {windowMode === "minimized" ? (
-        <div className="fixed right-4 bottom-5 z-50 flex items-center gap-2 rounded-full border border-[#006466]/60 bg-gradient-to-r from-[#212f45] via-[#272640] to-[#312244] py-1.5 pr-2 pl-2 text-white shadow-xl shadow-black/40 sm:right-6">
+        <div className="fixed right-4 bottom-5 z-50 flex items-center gap-2 rounded-full border border-[#0284c7]/60 bg-gradient-to-r from-[#091a30] via-[#0d2340] to-[#0c2b35] py-1.5 pr-2 pl-2 text-white shadow-xl shadow-black/40 sm:right-6">
           <button
             type="button"
             onClick={openChatWindow}
@@ -873,7 +873,7 @@ export function ChatWidget() {
               />
               <span
                 aria-hidden="true"
-                className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-[#212f45] bg-[#2dd4bf]"
+                className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-[#091a30] bg-[#4ade80]"
               />
             </div>
             <div className="leading-tight">
@@ -882,7 +882,7 @@ export function ChatWidget() {
               </p>
               <p className="text-[10.5px] text-teal-200">Click to resume chat</p>
             </div>
-            <Maximize2 className="ml-1 h-3.5 w-3.5 text-[#5eead4]" />
+            <Maximize2 className="ml-1 h-3.5 w-3.5 text-[#38bdf8]" />
           </button>
 
           <button
@@ -903,11 +903,11 @@ export function ChatWidget() {
         <div className="fixed right-4 bottom-5 z-50 flex items-end gap-3 sm:right-6 sm:bottom-6">
           {/* Initial Welcome Message Bubble beside the chatbot */}
           {showWelcomeBubble ? (
-            <div className="relative flex items-center gap-2 rounded-2xl rounded-br-sm border border-[#006466]/40 bg-white py-2.5 pr-7 pl-4 text-[#212f45] shadow-xl shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#006466]">
+            <div className="relative flex items-center gap-2 rounded-2xl rounded-br-sm border border-[#0284c7]/40 bg-white py-2.5 pr-7 pl-4 text-[#091a30] shadow-xl shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0284c7]">
               <button
                 type="button"
                 onClick={openChatWindow}
-                className="cursor-pointer text-left text-xs font-semibold text-[#212f45] sm:text-[13px]"
+                className="cursor-pointer text-left text-xs font-semibold text-[#091a30] sm:text-[13px]"
               >
                 Hi! How can I help you today?
               </button>
@@ -915,7 +915,7 @@ export function ChatWidget() {
                 type="button"
                 onClick={() => setShowWelcomeBubble(false)}
                 aria-label="Dismiss welcome message"
-                className="absolute top-1.5 right-1.5 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-[#212f45]"
+                className="absolute top-1.5 right-1.5 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-[#091a30]"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -927,7 +927,7 @@ export function ChatWidget() {
             type="button"
             onClick={openChatWindow}
             aria-label="Open Get World Digital AI Chatbot"
-            className="group relative flex h-15 w-15 cursor-pointer items-center justify-center rounded-full bg-white p-0.5 shadow-2xl shadow-[#006466]/45 ring-2 ring-[#2dd4bf]/60 transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:ring-[#4d194d] focus:outline-none focus:ring-4 focus:ring-[#006466]/40 sm:h-16 sm:w-16"
+            className="group relative flex h-15 w-15 cursor-pointer items-center justify-center rounded-full bg-white p-0.5 shadow-2xl shadow-[#0284c7]/45 ring-2 ring-[#4ade80]/60 transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:ring-[#16a34a] focus:outline-none focus:ring-4 focus:ring-[#0284c7]/40 sm:h-16 sm:w-16"
           >
             <Image
               src="/brand/chatbot-avatar.png"
@@ -941,8 +941,8 @@ export function ChatWidget() {
               aria-hidden="true"
               className="absolute top-0.5 right-0.5 flex h-3.5 w-3.5"
             >
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2dd4bf] opacity-75" />
-              <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white bg-[#006466]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-75" />
+              <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white bg-[#0284c7]" />
             </span>
           </button>
         </div>
