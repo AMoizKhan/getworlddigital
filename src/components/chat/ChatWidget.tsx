@@ -448,13 +448,13 @@ export function ChatWidget() {
           <div className="relative bg-gradient-to-r from-[#0284c7] via-[#091a30] to-[#16a34a] px-4 py-3.5 text-white">
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="relative h-10 w-10 shrink-0 rounded-full bg-white p-0.5 shadow-md ring-2 ring-white/30">
+                <div className="relative h-10 w-10 shrink-0 rounded-full bg-white p-0.5 shadow-md ring-2 ring-[#4ade80]/50">
                   <Image
-                    src="/brand/chatbot-avatar.png"
-                    alt="Get World Digital AI Assistant"
+                    src="/home/ai-agent-maya.jpg"
+                    alt="Maya — Get World Digital AI Agent"
                     width={40}
                     height={40}
-                    className="h-full w-full rounded-full object-cover"
+                    className="h-full w-full rounded-full object-cover object-top"
                   />
                   <span
                     aria-hidden="true"
@@ -463,11 +463,11 @@ export function ChatWidget() {
                 </div>
                 <div className="min-w-0">
                   <h2 className="truncate text-sm font-bold tracking-tight text-white">
-                    Get World Digital AI
+                    Maya · Get World Digital
                   </h2>
                   <p className="flex items-center gap-1.5 text-[11px] text-teal-100/90">
                     <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
-                    Online · Support Assistant
+                    Online · 24/7 AI Agent
                   </p>
                 </div>
               </div>
@@ -513,22 +513,23 @@ export function ChatWidget() {
             <div className="flex flex-1 flex-col overflow-y-auto bg-[#f4f8f9] p-4">
               {/* Friendly Welcome Message */}
               <div className="mb-4 flex items-start gap-2.5">
-                <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-[#0284c7]/30 bg-white shadow-2xs">
+                <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-[#0284c7]/35 bg-white shadow-2xs">
                   <Image
-                    src="/brand/chatbot-avatar.png"
-                    alt="AI Assistant"
+                    src="/home/ai-agent-maya.jpg"
+                    alt="Maya — AI Agent"
                     width={32}
                     height={32}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
                 <div className="rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#091a30] shadow-xs">
                   <p className="font-semibold text-[#091a30]">
-                    Hi! How can I help you today?
+                    Hi! I&apos;m Maya — how can I help you today?
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
-                    Share your details below so I can tailor answers to your
-                    business and connect you with our team if needed.
+                    I&apos;m Get World Digital&apos;s 24/7 AI Agent. Share a few
+                    quick details below so I can tailor recommendations for your
+                    business and keep our team in the loop.
                   </p>
                 </div>
               </div>
@@ -723,13 +724,13 @@ export function ChatWidget() {
                         }`}
                       >
                         {!isUser ? (
-                          <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#0284c7]/30 bg-white shadow-2xs">
+                          <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#0284c7]/35 bg-white shadow-2xs">
                             <Image
-                              src="/brand/chatbot-avatar.png"
-                              alt="AI Assistant"
+                              src="/home/ai-agent-maya.jpg"
+                              alt="Maya — AI Agent"
                               width={28}
                               height={28}
-                              className="h-full w-full object-cover"
+                              className="h-full w-full object-cover object-top"
                             />
                           </div>
                         ) : null}
@@ -780,13 +781,13 @@ export function ChatWidget() {
                 {/* Typing Indicator */}
                 {sending ? (
                   <div className="flex items-end gap-2">
-                    <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#0284c7]/30 bg-white shadow-2xs">
+                    <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#0284c7]/35 bg-white shadow-2xs">
                       <Image
-                        src="/brand/chatbot-avatar.png"
-                        alt="AI Assistant typing"
+                        src="/home/ai-agent-maya.jpg"
+                        alt="Maya is typing"
                         width={28}
                         height={28}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover object-top"
                       />
                     </div>
                     <div
@@ -865,11 +866,11 @@ export function ChatWidget() {
           >
             <div className="relative h-9 w-9 shrink-0 rounded-full bg-white p-0.5">
               <Image
-                src="/brand/chatbot-avatar.png"
-                alt="Get World Digital AI Assistant"
+                src="/home/ai-agent-maya.jpg"
+                alt="Maya — AI Agent"
                 width={36}
                 height={36}
-                className="h-full w-full rounded-full object-cover"
+                className="h-full w-full rounded-full object-cover object-top"
               />
               <span
                 aria-hidden="true"
@@ -878,7 +879,7 @@ export function ChatWidget() {
             </div>
             <div className="leading-tight">
               <p className="text-xs font-bold text-white">
-                Get World Digital AI
+                Maya · AI Agent
               </p>
               <p className="text-[10.5px] text-teal-200">Click to resume chat</p>
             </div>
@@ -909,7 +910,7 @@ export function ChatWidget() {
                 onClick={openChatWindow}
                 className="cursor-pointer text-left text-xs font-semibold text-[#091a30] sm:text-[13px]"
               >
-                Hi! How can I help you today?
+                Hi! I&apos;m Maya — how can I help today?
               </button>
               <button
                 type="button"

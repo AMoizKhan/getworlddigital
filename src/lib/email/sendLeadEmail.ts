@@ -19,10 +19,13 @@ export type EmailDispatchResult = {
   adminEmailSent: boolean;
   clientEmailSent: boolean;
   recipients: string[];
+  adminMessageId?: string;
+  clientMessageId?: string;
   error?: string;
 };
 
 const DEFAULT_RECIPIENTS = [
+  "kabdulmoiz087@gmail.com",
   "info@getworlddigital.com",
   "junaidbusinessconsultant@gmail.com",
 ];
@@ -283,21 +286,47 @@ export function buildAdminLeadEmailHtml(
             </td>
           </tr>
 
-          <!-- Professional Footer -->
+          <!-- Professional Email Signature & Footer -->
           <tr>
-            <td style="background-color:#040d1d;padding:20px 32px;border-top:1px solid #12355b;text-align:center;">
-              <p style="margin:0;font-size:12.5px;font-weight:700;color:#ffffff;">
-                Get World Digital &mdash; AI Automation, CRM &amp; Mobile Engineering
-              </p>
-              <p style="margin:6px 0 0;font-size:12px;color:#94a3b8;">
-                <a href="${siteUrl}" style="color:#38bdf8;text-decoration:none;">getworlddigital.com</a>
-                &nbsp;&middot;&nbsp;
-                <a href="mailto:info@getworlddigital.com" style="color:#94a3b8;text-decoration:none;">info@getworlddigital.com</a>
-                &nbsp;&middot;&nbsp;
-                <a href="tel:+17136599748" style="color:#94a3b8;text-decoration:none;">+1 713 659 9748</a>
-              </p>
-              <p style="margin:8px 0 0;font-size:11px;color:#64748b;">
-                Automated notification delivered to info@getworlddigital.com &amp; junaidbusinessconsultant@gmail.com
+            <td style="padding:0 32px 24px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #12355b;padding-top:20px;">
+                <tr>
+                  <td style="padding-top:18px;vertical-align:top;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td style="padding-right:14px;vertical-align:top;">
+                          <img src="${logoSrc}" alt="Get World Digital" width="44" height="44" style="display:block;width:44px;height:44px;border:0;" />
+                        </td>
+                        <td style="vertical-align:top;border-left:2px solid #22c55e;padding-left:14px;">
+                          <div style="font-size:14px;font-weight:800;color:#ffffff;">
+                            Maya &amp; The Get World Digital Team
+                          </div>
+                          <div style="margin-top:2px;font-size:12px;font-weight:600;color:#4ade80;">
+                            AI Automation, CRM &amp; Mobile Engineering
+                          </div>
+                          <div style="margin-top:6px;font-size:12px;color:#94a3b8;line-height:1.5;">
+                            Web: <a href="${siteUrl}" style="color:#38bdf8;text-decoration:none;">getworlddigital.com</a>
+                            &nbsp;|&nbsp;
+                            Email: <a href="mailto:info@getworlddigital.com" style="color:#cbd5e1;text-decoration:none;">info@getworlddigital.com</a>
+                            &nbsp;|&nbsp;
+                            Tel: <a href="tel:+17136599748" style="color:#cbd5e1;text-decoration:none;">+1 713 659 9748</a>
+                          </div>
+                          <div style="margin-top:4px;font-size:11px;color:#64748b;">
+                            5+ Years Experience &middot; 150+ Projects Delivered &middot; Innovate &middot; Automate &middot; Grow
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="background-color:#040d1d;padding:16px 32px;border-top:1px solid #12355b;text-align:center;">
+              <p style="margin:0;font-size:11px;color:#64748b;">
+                Automated lead alert delivered to all Get World Digital notification inboxes &amp; synced live to Google Sheets.
               </p>
             </td>
           </tr>
@@ -360,7 +389,7 @@ export function buildClientConfirmationEmailHtml(
                 Thank you for reaching out, ${firstName}!
               </h1>
               <p style="margin:12px 0 0;font-size:14.5px;line-height:1.65;color:#cbd5e1;">
-                We have received your inquiry regarding <strong style="color:#4ade80;">${safeService}</strong>. Our founder, <strong style="color:#ffffff;">Junaid Zaman</strong>, and our engineering team are reviewing your brief and will follow up within <strong style="color:#38bdf8;">one business day</strong>.
+                We have received your inquiry regarding <strong style="color:#4ade80;">${safeService}</strong>. Our Founder &amp; CEO and specialist engineering team are reviewing your brief and will follow up within <strong style="color:#38bdf8;">one business day</strong>.
               </p>
 
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:20px;background-color:#0b1d35;border:1px solid #12355b;border-radius:12px;">
@@ -386,6 +415,40 @@ export function buildClientConfirmationEmailHtml(
                   Explore Our AI Services &rarr;
                 </a>
               </div>
+
+              <!-- Executive Email Signature -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:28px;border-top:1px solid #12355b;">
+                <tr>
+                  <td style="padding-top:20px;">
+                    <p style="margin:0 0 12px;font-size:13px;color:#94a3b8;">Warm regards,</p>
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td style="padding-right:14px;vertical-align:top;">
+                          <img src="${logoSrc}" alt="Get World Digital" width="44" height="44" style="display:block;width:44px;height:44px;border:0;" />
+                        </td>
+                        <td style="vertical-align:top;border-left:2px solid #22c55e;padding-left:14px;">
+                          <div style="font-size:14px;font-weight:800;color:#ffffff;">
+                            Maya &amp; The Get World Digital Team
+                          </div>
+                          <div style="margin-top:2px;font-size:12px;font-weight:600;color:#4ade80;">
+                            AI Automation, CRM &amp; Mobile Engineering
+                          </div>
+                          <div style="margin-top:6px;font-size:12px;color:#94a3b8;line-height:1.5;">
+                            <a href="${siteUrl}" style="color:#38bdf8;text-decoration:none;">getworlddigital.com</a>
+                            &nbsp;&middot;&nbsp;
+                            <a href="mailto:info@getworlddigital.com" style="color:#cbd5e1;text-decoration:none;">info@getworlddigital.com</a>
+                            &nbsp;&middot;&nbsp;
+                            <a href="tel:+17136599748" style="color:#cbd5e1;text-decoration:none;">+1 713 659 9748</a>
+                          </div>
+                          <div style="margin-top:4px;font-size:11px;color:#64748b;">
+                            INNOVATE &middot; AUTOMATE &middot; GROW
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
 
@@ -485,11 +548,13 @@ export async function sendLeadNotificationEmails(
 
   let adminEmailSent = false;
   let clientEmailSent = false;
+  let adminMessageId: string | undefined;
+  let clientMessageId: string | undefined;
   let lastError: string | undefined;
 
-  // 1. Send branded lead notification to BOTH company emails
+  // 1. Send branded lead notification to ALL company notification emails
   try {
-    await transporter.sendMail({
+    const adminInfo = await transporter.sendMail({
       from,
       to: recipients.join(", "),
       replyTo: `${lead.name} <${lead.email}>`,
@@ -499,6 +564,7 @@ export async function sendLeadNotificationEmails(
       attachments,
     });
     adminEmailSent = true;
+    adminMessageId = adminInfo.messageId;
   } catch (err) {
     lastError = err instanceof Error ? err.message : "Failed to send company email";
     console.error("[SMTP] Failed to send admin notification email:", lastError);
@@ -506,7 +572,7 @@ export async function sendLeadNotificationEmails(
 
   // 2. Send branded auto-confirmation to the client
   try {
-    await transporter.sendMail({
+    const clientInfo = await transporter.sendMail({
       from,
       to: lead.email,
       replyTo: "Get World Digital <info@getworlddigital.com>",
@@ -516,6 +582,7 @@ export async function sendLeadNotificationEmails(
       attachments,
     });
     clientEmailSent = true;
+    clientMessageId = clientInfo.messageId;
   } catch (err) {
     const clientErr =
       err instanceof Error ? err.message : "Failed to send client confirmation";
@@ -528,6 +595,8 @@ export async function sendLeadNotificationEmails(
     adminEmailSent,
     clientEmailSent,
     recipients,
+    adminMessageId,
+    clientMessageId,
     error: lastError,
   };
 }

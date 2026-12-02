@@ -163,3 +163,58 @@ export async function appendLeadToGoogleSheet(
     updatedRange: appendResponse.data.updates?.updatedRange ?? undefined,
   };
 }
+
+/**
+ * Updates Column H (Project Details / Conversation Summary) for an existing leadId
+ * in Google Sheets so chatbot conversations stay synced in real time.
+ */
+export async function updateLeadConversationInGoogleSheet(
+  leadId: string,
+  conversationSummary: string
+): Promise<boolean> {
+  const status = getGoogleSheetsConfigStatus();
+  if (!status.hasEmail || !status.hasPrivateKey || !status.hasSheetId) {
+    return false;
+  }
+
+  const { sheets, spreadsheetId } = getSheetsClient();
+
+  let targetTab = process.env.GOOGLE_SHEET_TAB_NAME?.trim() || "";
+  if (!targetTab) {
+    const meta = await sheets.spreadsheets.get({
+      spreadsheetId,
+      fields: "sheets.properties.title",
+    });
+    const titles = (meta.data.sheets ?? [])
+      .map((s) => s.properties?.title)
+      .filter((t): t is string => Boolean(t));
+    targetTab = titles.includes("Leads") ? "Leads" : titles[0] || "Sheet1";
+  }
+
+  const safeTab = escapeSheetTitle(targetTab);
+  const idColumnRes = await sheets.spreadsheets.values.get({
+    spreadsheetId,
+    range: `${safeTab}!A:A`,
+  });
+
+  const rows = idColumnRes.data.values ?? [];
+  const rowIndex = rows.findIndex(
+    (row) => typeof row[0] === "string" && row[0].trim() === leadId.trim()
+  );
+
+  if (rowIndex === -1) {
+    return false;
+  }
+
+  const sheetRowNumber = rowIndex + 1;
+  await sheets.spreadsheets.values.update({
+    spreadsheetId,
+    range: `${safeTab}!H${sheetRowNumber}`,
+    valueInputOption: "RAW",
+    requestBody: {
+      values: [[conversationSummary.slice(0, 2000)]],
+    },
+  });
+
+  return true;
+}

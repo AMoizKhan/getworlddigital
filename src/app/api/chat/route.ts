@@ -14,6 +14,7 @@ import {
   findRecentDuplicateLeadId,
   resolveWritableLeadsDir,
 } from "@/lib/leads/chatbotLeadsTxt";
+import { updateLeadConversationInGoogleSheet } from "@/lib/googleSheets";
 import { saveLead } from "@/lib/leads/saveLead";
 import { sendLeadNotificationEmails } from "@/lib/email/sendLeadEmail";
 
@@ -64,7 +65,7 @@ type ChatRequestPayload = {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_CHARS_RE = /^[+\d\s().-]{7,22}$/;
 
-const GEMINI_MODELS = ["gemini-4-hydrogen"] as const;
+const GEMINI_MODELS = ["gemini-4-hydrogen", "gemini-2.5-flash"] as const;
 
 function resolveServiceLabel(raw?: string): string {
   const cleaned = raw?.trim() ?? "";
@@ -195,7 +196,7 @@ export async function POST(request: Request) {
       }
 
       const firstName = name.split(/\s+/)[0];
-      const welcomeReply = `Thanks, ${firstName}! I see you're interested in **${serviceLabel}**. How can I help you today—feel free to ask any questions or tell me a bit about what you're looking to build or automate!`;
+      const welcomeReply = `Hi ${firstName}! I'm Maya, your AI Assistant here at Get World Digital—so glad you reached out. I see you're looking into **${serviceLabel}**. Tell me a little about what you're hoping to automate or build, and I'll help point you in the right direction!`;
 
       // Prevent duplicate submissions for identical visitor details within dedup window
       const existingLeadId = findRecentDuplicateLeadId(
@@ -328,8 +329,9 @@ export async function POST(request: Request) {
       mode = "fallback";
     }
 
-    // Persist this conversation turn under the visitor's record in chatbot_leads.txt
+    // Persist this conversation turn under the visitor's record in chatbot_leads.txt AND Google Sheets
     let historySaved = false;
+    let sheetUpdated = false;
     if (body.leadId?.trim()) {
       try {
         historySaved = await appendConversationTurnToLead(
@@ -346,6 +348,23 @@ export async function POST(request: Request) {
           err instanceof Error ? err.message : err
         );
       }
+
+      try {
+        const recentUserLines = [
+          ...history.filter((m) => m.role === "user").map((m) => m.text.trim()),
+          message,
+        ].slice(-5);
+        const summary = `Chat (${recentUserLines.length} msg): ${recentUserLines.join(" | ")}`;
+        sheetUpdated = await updateLeadConversationInGoogleSheet(
+          body.leadId,
+          summary
+        );
+      } catch (err) {
+        console.error(
+          "[api/chat] Failed to update Google Sheet row with conversation:",
+          err instanceof Error ? err.message : err
+        );
+      }
     }
 
     return NextResponse.json({
@@ -353,6 +372,7 @@ export async function POST(request: Request) {
       mode,
       reply: replyText,
       historySaved,
+      sheetUpdated,
     });
   } catch (err) {
     console.error("[api/chat] Unexpected error:", err);

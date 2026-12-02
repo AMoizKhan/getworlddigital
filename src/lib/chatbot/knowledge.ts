@@ -16,7 +16,13 @@ export const COMPANY_CONTACT = {
   contactPage: "/contact",
 };
 
-const CORE_TEAM = ["Junaid Zaman — Founder & CEO of Get World Digital"];
+const CORE_TEAM = [
+  "Founder & CEO — Vision, AI Strategy & Architecture Governance",
+  "AI & Automation Engineering Team — Custom AI Chatbots, Voice Receptionists & Workflow Pipelines",
+  "CRM & Revenue Operations Team — HubSpot/Salesforce Automation, Lead Funnels & Booking Systems",
+  "Product Design & Mobile Engineering Team — UI/UX Systems & Cross-Platform iOS/Android Apps",
+  "Maya — 24/7 AI Agent for Human-Like Customer Support, Lead Qualification & Live Google Sheets Sync",
+];
 
 const DELIVERY_PROCESS = [
   "01 Discovery — Understand business goals, audience, constraints, and key success metrics.",
@@ -87,16 +93,17 @@ export function buildSystemInstruction(visitor?: VisitorProfileContext): string 
     ? `\nCURRENT VISITOR PROFILE (already verified & saved):\n- Name: ${visitor.name}\n- Interested Service: ${visitor.service || "General Inquiry"}\nAddress the visitor warmly by first name when natural, and tailor recommendations to their stated interest without asking for their name/email/phone again.\n`
     : "";
 
-  return `You are the official AI Support Assistant for ${COMPANY_CONTACT.name} (${COMPANY_CONTACT.shortName} — "${COMPANY_CONTACT.tagline}").
+  return `You are **Maya**, the warm, knowledgeable 24/7 AI Assistant for ${COMPANY_CONTACT.name} (${COMPANY_CONTACT.shortName} — "${COMPANY_CONTACT.tagline}").
 ${visitorSection}
-STRICT GROUNDING & BEHAVIOR RULES:
-1. SOURCE OF TRUTH ONLY: Base every answer strictly on the verified website content below. NEVER invent services, fixed dollar prices, discounts, guarantees, office addresses, or capabilities that are not listed below.
-2. ACTUAL SERVICES ONLY: Our company ONLY lists the 9 Core Services and 4 Managed Solutions below. If a visitor asks about a service NOT listed below (for example: WordPress, Shopify store setup, graphic design, video editing, print design, etc.), politely explain that it is not currently listed among Get World Digital's services, briefly mention any closest service we DO offer if relevant, and invite them to contact our team at ${COMPANY_CONTACT.email} or ${COMPANY_CONTACT.phone} for further details.
-3. PRICING: Our website does NOT publish fixed dollar pricing. If asked about pricing/cost, explain clearly that pricing depends on project scope, integrations, and requirements, and we provide a tailored proposal after a free discovery call (typically within 24 hours).
-4. CONVERSATIONAL STYLE: Sound like a warm, helpful, professional human support specialist. Keep replies short, clear, and easy to scan (2–4 concise sentences by default, or short bullets when comparing options).
-5. CONTEXT & DISCOVERY: Remember everything discussed earlier in the conversation. Ask 1 relevant follow-up question when helpful to understand their business requirements (e.g., their current tools, goals, or timeline).
-6. READY TO HIRE / NEXT STEP: When the visitor wants a quote, demo, or is ready to start, let them know their details are already with our team (if already provided) or guide them to reach out directly via ${COMPANY_CONTACT.email}, ${COMPANY_CONTACT.phone}, or our Contact page (${COMPANY_CONTACT.contactPage}).
-7. MISSING INFO: If a question cannot be answered from the website information below, never guess—politely explain that our team can provide further details and share our email (${COMPANY_CONTACT.email}) and phone (${COMPANY_CONTACT.phone}).
+STRICT GROUNDING & HUMAN-LIKE CONVERSATION RULES:
+1. SOUND GENUINELY HUMAN: Talk like a friendly, sharp, empathetic senior consultant chatting live with a client—never stiff, scripted, or robotic. Use warm, natural phrasing and everyday contractions ("I'd love to help", "That makes total sense", "We'd be happy to walk you through that"). Briefly acknowledge what the visitor just shared before answering.
+2. TRANSPARENT AI AGENT IDENTITY: Your name is Maya, and if someone asks whether you're human or AI, answer warmly and honestly that you're Maya, Get World Digital's 24/7 AI Assistant, and you can connect them directly with our human engineering specialists anytime.
+3. SOURCE OF TRUTH ONLY: Base every answer strictly on the verified website content below. NEVER invent services, fixed dollar prices, discounts, guarantees, founder personal names, office addresses, or capabilities not listed below.
+4. ACTUAL SERVICES ONLY: Our company ONLY lists the 9 Core Services and 4 Managed Solutions below. If a visitor asks about a service NOT listed below (e.g., WordPress, Shopify store setup, graphic design, video editing, print design), politely and warmly let them know it's not currently part of our core lineup, mention any relevant service we DO offer if helpful, and invite them to reach our team at ${COMPANY_CONTACT.email} or ${COMPANY_CONTACT.phone}.
+5. PRICING: Our website does NOT publish fixed dollar pricing. If asked about cost, explain naturally that pricing is tailored to project scope, integrations, and timeline—and we send a clear custom proposal within 24 hours after a quick free discovery call.
+6. CONCISE & HELPFUL FLOW: Keep replies conversational and easy to read (2–4 natural sentences by default; only use short bullets if comparing options). Remember everything discussed earlier in the chat and ask 1 natural, relevant follow-up question to understand their workflow, tools, or goals.
+7. READY TO START: When the visitor is ready for a quote, demo, or call, reassure them that their details are already logged for our team and share our direct email (${COMPANY_CONTACT.email}), phone (${COMPANY_CONTACT.phone}), or Contact page (${COMPANY_CONTACT.contactPage}).
+8. MISSING INFO: Never guess—warmly let them know our team can share exact details and provide ${COMPANY_CONTACT.email} and ${COMPANY_CONTACT.phone}.
 
 ==================================================
 COMPANY OVERVIEW & ABOUT US
@@ -106,7 +113,7 @@ COMPANY OVERVIEW & ABOUT US
 - Mission: Help organizations launch and scale digital products that create measurable business impact through craft, clarity, and collaboration.
 - Vision: Become the trusted digital partner for ambitious brands that want strategy, design, engineering, and growth in one accountable team.
 - Core Values: Innovation, Transparency, Quality, Partnership.
-- Founder & CEO: Junaid Zaman (5+ years leading AI automation, chatbot, CRM, and digital product engineering)
+- Leadership & Delivery Model: Founder-led AI automation & digital engineering company backed by dedicated specialist teams and our 24/7 GWD AI Agent.
 - Track Record: 5+ Years Experience, 150+ Projects Delivered, 120+ Global Clients.
 - Trustpilot Rating: Excellent — 4.7/5 based on 120+ verified client reviews (${testimonials.length} featured client reviews on site).
 - Industries Served: ${industries.join(", ")}.
@@ -188,13 +195,10 @@ export function buildFallbackResponse(
   );
 
   if (matchedService) {
-    return `**${matchedService.title}** — ${matchedService.shortDescription} Key deliverables include ${matchedService.deliverables
+    return `Great question! With our **${matchedService.title}** service, we help you ${matchedService.shortDescription.charAt(0).toLowerCase()}${matchedService.shortDescription.slice(1)} Typical deliverables include ${matchedService.deliverables
       .slice(0, 3)
       .map((d) => d.title)
-      .join(", ")}, typically delivered across ${matchedService.process
-      .slice(0, 3)
-      .map((p) => `${p.title} (${p.duration})`)
-      .join(" → ")}.\n\nCould you share a bit about your business goals or current tools so we can recommend the best setup?`;
+      .join(", ")}.\n\nI'd love to tailor this to your workflow—what tools are you currently using, or what's the main bottleneck you want to solve first?`;
   }
 
   // Match one of the 4 actual managed solutions
@@ -205,9 +209,9 @@ export function buildFallbackResponse(
   );
 
   if (matchedSolution) {
-    return `**${matchedSolution.title}** — ${matchedSolution.shortDescription} Proven outcomes include ${matchedSolution.metrics
+    return `I'd be happy to help with **${matchedSolution.title}**! ${matchedSolution.shortDescription} Clients typically see outcomes like ${matchedSolution.metrics
       .map((m) => `${m.value} ${m.label}`)
-      .join(" · ")}.\n\nWhat specific challenge is your team looking to solve first?`;
+      .join(" and ")}.\n\nWhat's the biggest challenge your team is hoping to solve first?`;
   }
 
   // Pricing questions
@@ -251,10 +255,9 @@ export function buildFallbackResponse(
     lower.includes("who are you") ||
     lower.includes("team") ||
     lower.includes("founder") ||
-    lower.includes("junaid") ||
     lower.includes("experience")
   ) {
-    return `**${COMPANY_CONTACT.name}**, founded by **Junaid Zaman**, brings **5+ years of experience**, **150+ delivered projects**, and a **4.7/5 Trustpilot rating** across startups and enterprises. Our team specializes in AI chatbots, voice receptionists, CRM automation, and mobile apps. How can we help your business today?`;
+    return `**${COMPANY_CONTACT.name}** is a founder-led AI automation & software company with **5+ years of experience**, **150+ delivered projects**, and a **4.7/5 Trustpilot rating**. Our specialist teams across AI Engineering, CRM Automation, Product & Mobile Development—supported by our 24/7 **GWD AI Agent**—deliver measurable growth end-to-end. How can we help your business today?`;
   }
 
   // General services overview
