@@ -312,7 +312,10 @@ export function buildAdminLeadEmailHtml(
                             Tel: <a href="tel:+17136599748" style="color:#cbd5e1;text-decoration:none;">+1 713 659 9748</a>
                           </div>
                           <div style="margin-top:4px;font-size:11px;color:#64748b;">
-                            5+ Years Experience &middot; 150+ Projects Delivered &middot; Innovate &middot; Automate &middot; Grow
+                            5+ Years Experience &middot; 150+ Projects Delivered &middot;
+                            <a href="https://www.linkedin.com/company/get-world-digital" style="color:#38bdf8;text-decoration:none;">LinkedIn</a>
+                            &middot;
+                            <a href="https://www.facebook.com/getworlddigital" style="color:#4ade80;text-decoration:none;">Facebook</a>
                           </div>
                         </td>
                       </tr>
@@ -441,7 +444,10 @@ export function buildClientConfirmationEmailHtml(
                             <a href="tel:+17136599748" style="color:#cbd5e1;text-decoration:none;">+1 713 659 9748</a>
                           </div>
                           <div style="margin-top:4px;font-size:11px;color:#64748b;">
-                            INNOVATE &middot; AUTOMATE &middot; GROW
+                            INNOVATE &middot; AUTOMATE &middot; GROW &nbsp;|&nbsp;
+                            <a href="https://www.linkedin.com/company/get-world-digital" style="color:#38bdf8;text-decoration:none;">LinkedIn</a>
+                            &middot;
+                            <a href="https://www.facebook.com/getworlddigital" style="color:#4ade80;text-decoration:none;">Facebook</a>
                           </div>
                         </td>
                       </tr>

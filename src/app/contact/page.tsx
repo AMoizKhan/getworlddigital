@@ -23,6 +23,9 @@ const GOOGLE_MAPS_URL =
 const GOOGLE_MAPS_EMBED_URL =
   "https://maps.google.com/maps?cid=9007785866387238106&output=embed";
 
+const LINKEDIN_URL = "https://www.linkedin.com/company/get-world-digital";
+const FACEBOOK_URL = "https://www.facebook.com/getworlddigital";
+
 export default function ContactPage() {
   return (
     <>
@@ -144,6 +147,43 @@ export default function ContactPage() {
                 <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3 text-xs font-semibold text-[#38bdf8]">
                   <ShieldCheck className="h-4 w-4" />
                   100% Confidential · NDA Available
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-4">
+                  <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#12355b] bg-[#061428]/90 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-[#38bdf8] hover:text-[#38bdf8]"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 text-[#38bdf8]"
+                    >
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                    LinkedIn
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={FACEBOOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#12355b] bg-[#061428]/90 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-[#4ade80] hover:text-[#4ade80]"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 text-[#4ade80]"
+                    >
+                      <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                    </svg>
+                    Facebook
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
                 </div>
               </Card>
             </Reveal>

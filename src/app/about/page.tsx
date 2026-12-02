@@ -20,25 +20,73 @@ import { Button, Card, Container, Reveal, Section } from "@/components/ui";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Discover Get World Digital — founder-led AI strategy, specialist engineering teams, actual client deliverables, and Maya, our 24/7 AI Agent.",
+    "Discover Get World Digital — founder-led AI strategy, our professional specialist engineering & design team, actual client deliverables, and Maya, our 24/7 AI Agent.",
 };
 
 const founderPillars = [
   {
     title: "AI & System Architecture Sign-Off",
-    detail: "Every chatbot, voice agent, CRM, and app blueprint is reviewed for scalability and reliability.",
+    detail:
+      "Every chatbot, voice agent, CRM, and app blueprint is reviewed for scalability and reliability.",
   },
   {
     title: "Direct Client ROI Governance",
-    detail: "Roadmaps are anchored to measurable time savings, faster lead response, and revenue lift.",
+    detail:
+      "Roadmaps are anchored to measurable time savings, faster lead response, and revenue lift.",
   },
   {
     title: "Enterprise Security & Data Hygiene",
-    detail: "Private APIs, server-side validation, and clean Google Sheets / CRM data pipelines by default.",
+    detail:
+      "Private APIs, server-side validation, and clean Google Sheets / CRM data pipelines by default.",
   },
   {
     title: "End-to-End Delivery Accountability",
-    detail: "Transparent weekly sprints from discovery call through launch and post-launch optimization.",
+    detail:
+      "Transparent weekly sprints from discovery call through launch and post-launch optimization.",
+  },
+];
+
+// Dedicated Professional Team — Strictly Specialist Team Members (No Founder in Team)
+const professionalTeam = [
+  {
+    name: "Hamza Siddiqui",
+    role: "AI Solutions Architect",
+    department: "AI & Automation",
+    image: "/team/team-hamza.jpg",
+    focus:
+      "Architects production RAG chatbots, neural voice receptionists, and private LLM automation pipelines.",
+    skills: ["AI Chatbots", "Voice Agents", "LLM Guardrails"],
+    isAiAgent: false,
+  },
+  {
+    name: "Hannah Brooks",
+    role: "Head of Product & UI/UX Design",
+    department: "Product Design",
+    image: "/team/team-hannah.jpg",
+    focus:
+      "Designs conversion-focused SaaS dashboards, interactive prototypes, and modern brand experiences.",
+    skills: ["UI/UX Systems", "Dashboards", "Conversion UX"],
+    isAiAgent: false,
+  },
+  {
+    name: "Bilal Qureshi",
+    role: "Lead CRM & Automation Engineer",
+    department: "Revenue Ops & CRM",
+    image: "/team/team-bilal.jpg",
+    focus:
+      "Engineers HubSpot & Salesforce integrations, automated WhatsApp/email drips, and booking workflows.",
+    skills: ["CRM Sync", "Lead Funnels", "API Workflows"],
+    isAiAgent: false,
+  },
+  {
+    name: "Ryan Mitchell",
+    role: "Senior Mobile App Engineer",
+    department: "Mobile & Cloud",
+    image: "/team/team-ryan.jpg",
+    focus:
+      "Builds high-performance cross-platform iOS and Android apps in Flutter and React Native.",
+    skills: ["iOS & Android", "Flutter", "Cloud APIs"],
+    isAiAgent: false,
   },
 ];
 
@@ -96,7 +144,11 @@ const teamDivisions = [
       "Automated lead capture & live conversation updates in Google Sheets",
       "Smart escalation & instant email notifications to our human specialists",
     ],
-    deliverables: ["24/7 Live AI Agent", "Human-Like Support", "Live Sheet Sync"],
+    deliverables: [
+      "24/7 Live AI Agent",
+      "Human-Like Support",
+      "Live Sheet Sync",
+    ],
     isAiAgent: true,
   },
 ];
@@ -104,7 +156,7 @@ const teamDivisions = [
 export default function AboutPage() {
   return (
     <>
-      {/* Company Hero — Founder-Led + Specialist Team */}
+      {/* Company Hero — Specialist Team & AI Delivery Engine */}
       <section className="relative isolate overflow-hidden bg-transparent py-16 sm:py-20">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-12">
@@ -114,8 +166,8 @@ export default function AboutPage() {
                 About Get World Digital · Innovate · Automate · Grow
               </span>
               <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-                A founder-led team &amp; AI delivery engine built to move
-                businesses{" "}
+                A professional engineering team &amp; AI delivery engine built
+                to move businesses{" "}
                 <span className="bg-gradient-to-r from-[#38bdf8] via-[#22d3ee] to-[#4ade80] bg-clip-text text-transparent">
                   forward.
                 </span>
@@ -130,9 +182,8 @@ export default function AboutPage() {
                 <strong className="font-semibold text-[#4ade80]">
                   150+ projects delivered
                 </strong>
-                . We combine founder-level strategy, specialized engineering
-                teams, and Maya—our 24/7 AI Agent—to deliver real operational
-                impact.
+                . We combine executive strategy, dedicated specialist teams, and
+                Maya—our 24/7 AI Agent—to deliver real operational impact.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
@@ -157,7 +208,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Authentic Studio Engineering Team Collaboration Photo */}
+            {/* Executive Boardroom Team Collaboration Photo */}
             <div className="lg:col-span-6">
               <div className="group relative overflow-hidden rounded-3xl border border-[#12355b]/90 bg-[#081629]/85 p-3 shadow-2xl shadow-black/45 backdrop-blur-md">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#061224]">
@@ -186,7 +237,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Executive Founder Leadership Section — Strictly No Founder Photo, No Personal Name */}
+      {/* Executive Founder Leadership Section — Separate from Team, Strictly No Photo / No Name */}
       <Section
         eyebrow="Executive Leadership"
         title="Guided by our"
@@ -201,7 +252,6 @@ export default function AboutPage() {
             className="overflow-hidden rounded-3xl border-[#12355b]/95 bg-[#081629]/90 p-7 sm:p-10"
           >
             <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-              {/* Left Founder Vision Narrative */}
               <div className="space-y-5 lg:col-span-5">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#38bdf8]/40 bg-[#0284c7]/20 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#38bdf8]">
                   <Layers className="h-3.5 w-3.5" />
@@ -246,7 +296,6 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* Right 4 Leadership Governance Pillars */}
               <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
                 {founderPillars.map((pillar) => (
                   <div
@@ -270,10 +319,67 @@ export default function AboutPage() {
         </Reveal>
       </Section>
 
-      {/* Team Roles, Actual Work & Maya (Our 24/7 AI Agent with Human Portrait) */}
+      {/* Dedicated Professional Team Showcase (Strictly NO Founder in Team) */}
       <Section
-        eyebrow="Team & Capabilities"
-        title="Specialist teams, real deliverables &"
+        eyebrow="Our Specialists"
+        title="Meet our"
+        highlight="professional team."
+        subtitle="Experienced engineers, architects, and designers who build, integrate, and scale every client system—supported 24/7 by Maya, our AI Agent."
+        align="center"
+        tone="dark"
+      >
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {professionalTeam.map((member, idx) => (
+            <Reveal key={member.name} delay={idx * 70} className="h-full">
+              <Card
+                tone="dark"
+                className="flex h-full flex-col overflow-hidden rounded-3xl p-0 text-left"
+              >
+                <div className="relative aspect-square w-full overflow-hidden border-b border-[#12355b]/80 bg-[#051020]">
+                  <Image
+                    src={member.image}
+                    alt={`${member.name} — ${member.role}`}
+                    fill
+                    sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040d1d]/85 via-transparent to-transparent" />
+                  <span className="absolute left-3.5 top-3.5 rounded-full border border-[#38bdf8]/40 bg-[#061428]/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#38bdf8] backdrop-blur-md">
+                    {member.department}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-lg font-bold text-white transition-colors group-hover:text-[#38bdf8]">
+                    {member.name}
+                  </h3>
+                  <p className="mt-0.5 text-xs font-semibold text-[#4ade80]">
+                    {member.role}
+                  </p>
+                  <p className="mt-3 flex-1 text-xs leading-relaxed text-slate-300">
+                    {member.focus}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#12355b]/60 pt-3.5">
+                    {member.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-[#12355b] bg-[#061428]/90 px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-200"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* Team Roles, Actual Work & Maya (Our 24/7 AI Agent) */}
+      <Section
+        eyebrow="Responsibilities & Deliverables"
+        title="What our teams deliver &"
         highlight="Maya, our AI Agent."
         subtitle="Every division owns clear responsibilities and measurable client outcomes—supported around the clock by Maya, our human-friendly AI Agent."
         tone="dark"

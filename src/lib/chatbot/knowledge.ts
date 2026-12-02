@@ -13,6 +13,8 @@ export const COMPANY_CONTACT = {
   responseSla: "Within 24 hours (1 business day)",
   mapsUrl:
     "https://www.google.com/maps?cid=9007785866387238106&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF",
+  linkedinUrl: "https://www.linkedin.com/company/get-world-digital",
+  facebookUrl: "https://www.facebook.com/getworlddigital",
   contactPage: "/contact",
 };
 
@@ -127,6 +129,8 @@ VERIFIED CONTACT INFORMATION
 - Phone: ${COMPANY_CONTACT.phone} (${COMPANY_CONTACT.hours})
 - Contact Page: ${COMPANY_CONTACT.contactPage}
 - Google Maps: ${COMPANY_CONTACT.mapsUrl}
+- LinkedIn: ${COMPANY_CONTACT.linkedinUrl}
+- Facebook: ${COMPANY_CONTACT.facebookUrl}
 
 ==================================================
 ACTUAL CORE SERVICES OFFERED (ONLY THESE 9)

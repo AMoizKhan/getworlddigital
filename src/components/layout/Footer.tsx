@@ -4,6 +4,39 @@ import { Container } from "@/components/ui";
 import { services } from "@/data/services";
 import { Logo } from "./Logo";
 
+const SOCIAL_LINKS = [
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/get-world-digital",
+    label: "Follow Get World Digital on LinkedIn",
+    svg: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+        className="h-4 w-4"
+      >
+        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/getworlddigital",
+    label: "Follow Get World Digital on Facebook",
+    svg: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+        className="h-4 w-4"
+      >
+        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+      </svg>
+    ),
+  },
+];
+
 const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
@@ -23,6 +56,23 @@ export function Footer() {
             Automate smarter, scale faster. Intelligent AI agents, CRM
             automation, and modern mobile engineering built for measurable ROI.
           </p>
+          <div className="flex items-center gap-2.5 pt-1">
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="group inline-flex items-center gap-2 rounded-xl border border-[#12355b] bg-[#081629]/85 px-3 py-2 text-xs font-semibold text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#38bdf8]/70 hover:bg-[#0284c7]/25 hover:text-[#38bdf8]"
+              >
+                <span className="text-[#38bdf8] transition-colors group-hover:text-[#4ade80]">
+                  {social.svg}
+                </span>
+                <span>{social.name}</span>
+              </a>
+            ))}
+          </div>
         </div>
 
         <div>

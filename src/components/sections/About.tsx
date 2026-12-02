@@ -45,18 +45,41 @@ const deliveryUnits = [
   },
 ];
 
+const specialistTeam = [
+  {
+    name: "Hamza Siddiqui",
+    role: "AI Solutions Architect",
+    image: "/team/team-hamza.jpg",
+  },
+  {
+    name: "Hannah Brooks",
+    role: "Product & UI/UX Lead",
+    image: "/team/team-hannah.jpg",
+  },
+  {
+    name: "Bilal Qureshi",
+    role: "CRM & Automation Lead",
+    image: "/team/team-bilal.jpg",
+  },
+  {
+    name: "Ryan Mitchell",
+    role: "Senior Mobile Engineer",
+    image: "/team/team-ryan.jpg",
+  },
+];
+
 export function About() {
   return (
     <Section
       id="about"
-      eyebrow="Founder · Team · AI Agent"
-      title="Founder-led vision, specialist teams &"
+      eyebrow="About Us · Professional Team & AI Agent"
+      title="Specialist engineering teams &"
       highlight="our 24/7 AI Agent."
-      subtitle="Get World Digital unites executive founder oversight, dedicated engineering teams, and Maya—our human-friendly AI Agent—to deliver scalable automation and software."
+      subtitle="Get World Digital unites senior AI architects, automation engineers, product designers, and Maya—our human-friendly AI Agent—to deliver scalable business growth."
       tone="dark"
     >
       <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Visual: Professional Group of People Team Photo + Maya AI Agent Portrait */}
+        {/* Left Visual: Boardroom Team Photo + Maya AI Agent Portrait */}
         <Reveal className="lg:col-span-6">
           <div className="relative overflow-hidden rounded-3xl border border-[#12355b]/90 bg-[#081629]/85 p-3.5 shadow-2xl shadow-black/45 backdrop-blur-md">
             <div
@@ -69,7 +92,7 @@ export function About() {
             />
 
             <div className="relative space-y-3">
-              {/* Primary Widescreen Group of People Engineering Studio Photo */}
+              {/* Primary Widescreen Boardroom Team Photo */}
               <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#38bdf8]/35 bg-[#061224]">
                 <Image
                   src="/home/team-boardroom.jpg"
@@ -81,7 +104,7 @@ export function About() {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040d1d]/95 via-[#040d1d]/20 to-transparent" />
                 <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[#38bdf8]/40 bg-[#061428]/90 px-3 py-1 text-[10.5px] font-semibold text-[#38bdf8] backdrop-blur-md">
                   <Users className="h-3.5 w-3.5" />
-                  Founder-Led Delivery Team
+                  Dedicated Delivery Team
                 </div>
                 <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#38bdf8]/30 bg-[#061428]/90 px-3.5 py-2.5 backdrop-blur-md">
                   <div>
@@ -129,7 +152,7 @@ export function About() {
           </div>
         </Reveal>
 
-        {/* Company Work, Team Responsibilities & Maya AI Agent Overview */}
+        {/* Right Column: Company Work & Delivery Units */}
         <div className="space-y-6 lg:col-span-6">
           <Reveal delay={80}>
             <div className="space-y-3.5 text-base leading-relaxed text-slate-300">
@@ -143,7 +166,7 @@ export function About() {
                   150+ projects delivered
                 </strong>
                 , Get World Digital operates as a unified delivery engine—where
-                founder-level strategy, specialized human engineering teams, and{" "}
+                specialized human engineering teams and{" "}
                 <strong className="font-semibold text-white">
                   Maya (our 24/7 AI Agent)
                 </strong>{" "}
@@ -194,17 +217,57 @@ export function About() {
               );
             })}
           </div>
-
-          <Reveal delay={320}>
-            <div className="pt-1">
-              <Button href="/about" variant="ghost">
-                Explore Our Company, Team &amp; AI Agent
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Button>
-            </div>
-          </Reveal>
         </div>
       </div>
+
+      {/* Professional Specialist Team Showcase Strip (No Founder in Team) */}
+      <Reveal delay={180}>
+        <div className="mt-14 rounded-3xl border border-[#12355b]/85 bg-[#081629]/80 p-6 shadow-2xl shadow-black/35 backdrop-blur-md sm:p-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0284c7]/55 bg-[#0284c7]/20 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#38bdf8]">
+                <Users className="h-3.5 w-3.5" />
+                Our Professional Team
+              </span>
+              <h3 className="mt-2.5 text-xl font-bold text-white sm:text-2xl">
+                Senior specialists delivering your projects end-to-end
+              </h3>
+            </div>
+            <Button href="/about" variant="ghost" className="shrink-0">
+              Meet the Full Team
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Button>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {specialistTeam.map((member) => (
+              <div
+                key={member.name}
+                className="group overflow-hidden rounded-2xl border border-[#12355b] bg-[#061428]/90 transition-all duration-300 hover:-translate-y-1 hover:border-[#38bdf8]/60"
+              >
+                <div className="relative aspect-square w-full overflow-hidden bg-[#051020]">
+                  <Image
+                    src={member.image}
+                    alt={`${member.name} — ${member.role}`}
+                    fill
+                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040d1d]/90 via-transparent to-transparent" />
+                </div>
+                <div className="p-4">
+                  <p className="text-sm font-bold text-white group-hover:text-[#38bdf8]">
+                    {member.name}
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-[#4ade80]">
+                    {member.role}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
     </Section>
   );
 }
