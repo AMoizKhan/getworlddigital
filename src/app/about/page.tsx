@@ -49,17 +49,17 @@ const founderPillars = [
 // Dedicated Professional Team — Strictly Specialist Team Members (No Founder in Team)
 const professionalTeam = [
   {
-    name: "Hamza Siddiqui",
+    name: "Ethan Walker",
     role: "AI Solutions Architect",
     department: "AI & Automation",
-    image: "/team/team-hamza.jpg",
+    image: "/team/team-ethan.jpg",
     focus:
       "Architects production RAG chatbots, neural voice receptionists, and private LLM automation pipelines.",
     skills: ["AI Chatbots", "Voice Agents", "LLM Guardrails"],
     isAiAgent: false,
   },
   {
-    name: "Hannah Brooks",
+    name: "Hannah Miller",
     role: "Head of Product & UI/UX Design",
     department: "Product Design",
     image: "/team/team-hannah.jpg",
@@ -69,10 +69,10 @@ const professionalTeam = [
     isAiAgent: false,
   },
   {
-    name: "Bilal Qureshi",
+    name: "Daniel Hayes",
     role: "Lead CRM & Automation Engineer",
     department: "Revenue Ops & CRM",
-    image: "/team/team-bilal.jpg",
+    image: "/team/team-daniel.jpg",
     focus:
       "Engineers HubSpot & Salesforce integrations, automated WhatsApp/email drips, and booking workflows.",
     skills: ["CRM Sync", "Lead Funnels", "API Workflows"],

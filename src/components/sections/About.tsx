@@ -47,19 +47,19 @@ const deliveryUnits = [
 
 const specialistTeam = [
   {
-    name: "Hamza Siddiqui",
+    name: "Ethan Walker",
     role: "AI Solutions Architect",
-    image: "/team/team-hamza.jpg",
+    image: "/team/team-ethan.jpg",
   },
   {
-    name: "Hannah Brooks",
+    name: "Hannah Miller",
     role: "Product & UI/UX Lead",
     image: "/team/team-hannah.jpg",
   },
   {
-    name: "Bilal Qureshi",
+    name: "Daniel Hayes",
     role: "CRM & Automation Lead",
-    image: "/team/team-bilal.jpg",
+    image: "/team/team-daniel.jpg",
   },
   {
     name: "Ryan Mitchell",
