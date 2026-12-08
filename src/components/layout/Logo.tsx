@@ -8,14 +8,14 @@ export function Logo({ showSlogan = true }: { showSlogan?: boolean }) {
       className="group inline-flex items-center gap-2.5 sm:gap-3"
       aria-label="Get World Digital — Innovate, Automate, Grow"
     >
-      <div className="relative h-11 w-11 shrink-0 sm:h-12 sm:w-12">
+      <div className="relative h-12 w-12 shrink-0 sm:h-13 sm:w-13">
         <Image
-          src="/brand/gwd-globe-emblem.png"
+          src="/brand/gwd-globe-hd.png"
           alt="Get World Digital globe emblem"
           fill
           loading="eager"
-          sizes="48px"
-          className="object-contain drop-shadow-[0_0_14px_rgba(14,165,233,0.55)] transition-transform duration-300 group-hover:scale-105"
+          sizes="52px"
+          className="object-contain drop-shadow-[0_0_12px_rgba(14,165,233,0.45)] transition-transform duration-300 group-hover:scale-105"
         />
       </div>
 

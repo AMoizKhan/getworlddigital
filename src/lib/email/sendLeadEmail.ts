@@ -99,11 +99,11 @@ function resolveInlineLogoAttachment() {
     process.cwd(),
     "public",
     "brand",
-    "gwd-globe-emblem.png"
+    "gwd-globe-hd.png"
   );
   if (!fs.existsSync(logoPath)) return null;
   return {
-    filename: "gwd-globe-emblem.png",
+    filename: "gwd-globe-hd.png",
     path: logoPath,
     cid: LOGO_CID,
   };
@@ -316,6 +316,8 @@ export function buildAdminLeadEmailHtml(
                             <a href="https://www.linkedin.com/company/get-world-digital" style="color:#38bdf8;text-decoration:none;">LinkedIn</a>
                             &middot;
                             <a href="https://www.facebook.com/getworlddigital" style="color:#4ade80;text-decoration:none;">Facebook</a>
+                            &middot;
+                            <a href="https://www.instagram.com/getworlddigital?evlk=MXhhZ283M29taHVnZw==" style="color:#38bdf8;text-decoration:none;">Instagram</a>
                           </div>
                         </td>
                       </tr>
@@ -448,6 +450,8 @@ export function buildClientConfirmationEmailHtml(
                             <a href="https://www.linkedin.com/company/get-world-digital" style="color:#38bdf8;text-decoration:none;">LinkedIn</a>
                             &middot;
                             <a href="https://www.facebook.com/getworlddigital" style="color:#4ade80;text-decoration:none;">Facebook</a>
+                            &middot;
+                            <a href="https://www.instagram.com/getworlddigital?evlk=MXhhZ283M29taHVnZw==" style="color:#38bdf8;text-decoration:none;">Instagram</a>
                           </div>
                         </td>
                       </tr>
@@ -521,7 +525,7 @@ export async function sendLeadNotificationEmails(
   const inlineLogo = resolveInlineLogoAttachment();
   const logoSrc = inlineLogo
     ? `cid:${LOGO_CID}`
-    : `${getSiteUrl()}/brand/gwd-globe-emblem.png`;
+    : `${getSiteUrl()}/brand/gwd-globe-hd.png`;
   const attachments = inlineLogo ? [inlineLogo] : [];
 
   const adminText = [

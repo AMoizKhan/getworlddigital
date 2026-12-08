@@ -15,6 +15,8 @@ export const COMPANY_CONTACT = {
     "https://www.google.com/maps?cid=9007785866387238106&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF",
   linkedinUrl: "https://www.linkedin.com/company/get-world-digital",
   facebookUrl: "https://www.facebook.com/getworlddigital",
+  instagramUrl:
+    "https://www.instagram.com/getworlddigital?evlk=MXhhZ283M29taHVnZw==",
   contactPage: "/contact",
 };
 
@@ -131,6 +133,7 @@ VERIFIED CONTACT INFORMATION
 - Google Maps: ${COMPANY_CONTACT.mapsUrl}
 - LinkedIn: ${COMPANY_CONTACT.linkedinUrl}
 - Facebook: ${COMPANY_CONTACT.facebookUrl}
+- Instagram: ${COMPANY_CONTACT.instagramUrl}
 
 ==================================================
 ACTUAL CORE SERVICES OFFERED (ONLY THESE 9)
