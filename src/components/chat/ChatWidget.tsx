@@ -454,7 +454,7 @@ export function ChatWidget() {
                     alt="Maya — Get World Digital AI Agent"
                     width={40}
                     height={40}
-                    className="h-full w-full rounded-full object-cover object-top"
+                    className="h-full w-full rounded-full object-cover object-[center_26%]"
                   />
                   <span
                     aria-hidden="true"
@@ -519,7 +519,7 @@ export function ChatWidget() {
                     alt="Maya — AI Agent"
                     width={32}
                     height={32}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-[center_26%]"
                   />
                 </div>
                 <div className="rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#091a30] shadow-xs">
@@ -730,7 +730,7 @@ export function ChatWidget() {
                               alt="Maya — AI Agent"
                               width={28}
                               height={28}
-                              className="h-full w-full object-cover object-top"
+                              className="h-full w-full object-cover object-[center_26%]"
                             />
                           </div>
                         ) : null}
@@ -787,7 +787,7 @@ export function ChatWidget() {
                         alt="Maya is typing"
                         width={28}
                         height={28}
-                        className="h-full w-full object-cover object-top"
+                        className="h-full w-full object-cover object-[center_26%]"
                       />
                     </div>
                     <div
@@ -870,7 +870,7 @@ export function ChatWidget() {
                 alt="Maya — AI Agent"
                 width={36}
                 height={36}
-                className="h-full w-full rounded-full object-cover object-top"
+                className="h-full w-full rounded-full object-cover object-[center_26%]"
               />
               <span
                 aria-hidden="true"

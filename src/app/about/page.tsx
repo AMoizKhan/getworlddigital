@@ -211,17 +211,19 @@ export default function AboutPage() {
             {/* Executive Boardroom Team Collaboration Photo */}
             <div className="lg:col-span-6">
               <div className="group relative overflow-hidden rounded-3xl border border-[#12355b]/90 bg-[#081629]/85 p-3 shadow-2xl shadow-black/45 backdrop-blur-md">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#061224]">
-                  <Image
-                    src="/home/team-boardroom.jpg"
-                    alt="Get World Digital executive leadership and specialist team collaborating in the boardroom"
-                    fill
-                    loading="eager"
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040d1d]/85 via-transparent to-transparent" />
-                  <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#12355b]/90 bg-[#061428]/90 px-4 py-2.5 backdrop-blur-md">
+                <div className="relative overflow-hidden rounded-2xl bg-[#061224]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden">
+                    <Image
+                      src="/home/team-boardroom.jpg"
+                      alt="Get World Digital executive leadership and specialist team collaborating in the boardroom"
+                      fill
+                      loading="eager"
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040d1d]/80 via-transparent to-transparent" />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#12355b]/90 bg-[#061428]/95 px-4 py-2.5 sm:absolute sm:inset-x-4 sm:bottom-4 sm:rounded-2xl sm:border sm:bg-[#061428]/90 sm:backdrop-blur-md">
                     <span className="text-xs font-bold text-white">
                       Dedicated AI, CRM &amp; Product Delivery Pods
                     </span>
@@ -399,13 +401,14 @@ export default function AboutPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
                       {unit.isAiAgent ? (
-                        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-[#4ade80]/60 shadow-lg shadow-[#22c55e]/25">
+                        <div className="w-14 shrink-0 overflow-hidden rounded-2xl border-2 border-[#4ade80]/60 bg-[#061224] shadow-lg shadow-[#22c55e]/25">
                           <Image
                             src="/home/ai-agent-maya.jpg"
                             alt="Maya — Get World Digital 24/7 AI Agent"
-                            fill
-                            sizes="64px"
-                            className="object-cover object-top"
+                            width={896}
+                            height={1200}
+                            sizes="56px"
+                            className="block h-auto w-full object-contain"
                           />
                         </div>
                       ) : (

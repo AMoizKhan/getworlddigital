@@ -93,40 +93,41 @@ export function About() {
 
             <div className="relative space-y-3">
               {/* Primary Widescreen Boardroom Team Photo */}
-              <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#38bdf8]/35 bg-[#061224]">
-                <Image
-                  src="/home/team-boardroom.jpg"
-                  alt="Get World Digital executive leadership and specialist team collaborating in the boardroom"
-                  fill
-                  sizes="(min-width: 1024px) 48vw, 100vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040d1d]/95 via-[#040d1d]/20 to-transparent" />
-                <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[#38bdf8]/40 bg-[#061428]/90 px-3 py-1 text-[10.5px] font-semibold text-[#38bdf8] backdrop-blur-md">
-                  <Users className="h-3.5 w-3.5" />
-                  Dedicated Delivery Team
-                </div>
-                <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#38bdf8]/30 bg-[#061428]/90 px-3.5 py-2.5 backdrop-blur-md">
-                  <div>
-                    <p className="text-xs font-extrabold tracking-tight text-white sm:text-sm">
-                      Dedicated AI, CRM &amp; Product Specialists
-                    </p>
-                    <p className="mt-0.5 text-[11px] font-semibold text-[#38bdf8]">
-                      5+ Years Experience · 150+ Production Projects Delivered
-                    </p>
+              <div className="group relative overflow-hidden rounded-2xl border border-[#38bdf8]/35 bg-[#061224]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <Image
+                    src="/home/team-boardroom.jpg"
+                    alt="Get World Digital executive leadership and specialist team collaborating in the boardroom"
+                    fill
+                    sizes="(min-width: 1024px) 48vw, 100vw"
+                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040d1d]/80 via-[#040d1d]/10 to-transparent" />
+                  <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[#38bdf8]/40 bg-[#061428]/90 px-3 py-1 text-[10.5px] font-semibold text-[#38bdf8] backdrop-blur-md">
+                    <Users className="h-3.5 w-3.5" />
+                    Dedicated Delivery Team
                   </div>
+                </div>
+                <div className="border-t border-[#38bdf8]/25 bg-[#061428]/95 px-3.5 py-2.5 sm:absolute sm:inset-x-3 sm:bottom-3 sm:rounded-xl sm:border sm:border-[#38bdf8]/30 sm:bg-[#061428]/90 sm:backdrop-blur-md">
+                  <p className="text-xs font-extrabold tracking-tight text-white sm:text-sm">
+                    Dedicated AI, CRM &amp; Product Specialists
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-semibold text-[#38bdf8]">
+                    5+ Years Experience · 150+ Production Projects Delivered
+                  </p>
                 </div>
               </div>
 
-              {/* Maya — 24/7 AI Agent Portrait Spotlight */}
+              {/* Maya — 24/7 AI Agent Portrait Spotlight (Full Uncropped 3:4 Portrait on Mobile & Desktop) */}
               <div className="group flex flex-col gap-3.5 rounded-2xl border border-[#4ade80]/35 bg-[#061822]/90 p-3 backdrop-blur-md transition-colors duration-300 hover:border-[#4ade80]/60 sm:flex-row sm:items-center">
-                <div className="relative h-44 w-full shrink-0 overflow-hidden rounded-xl border border-[#4ade80]/45 bg-[#061224] sm:h-28 sm:w-28">
+                <div className="mx-auto w-full max-w-[260px] shrink-0 overflow-hidden rounded-xl border border-[#4ade80]/45 bg-[#061224] sm:mx-0 sm:w-28 md:w-32">
                   <Image
                     src="/home/ai-agent-maya.jpg"
                     alt="Maya — Get World Digital 24/7 AI Agent"
-                    fill
-                    sizes="(min-width: 640px) 112px, 100vw"
-                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                    width={896}
+                    height={1200}
+                    sizes="(min-width: 768px) 128px, (min-width: 640px) 112px, 260px"
+                    className="block h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
 
